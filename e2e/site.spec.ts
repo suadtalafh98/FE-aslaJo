@@ -1,0 +1,139 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+
+/** Opens a page and waits until React has hydrated it (forms and menus are interactive). */
+async function gotoReady(page: Page, path: string) {
+  await page.goto(path)
+  await page.locator('html[data-hydrated]').waitFor({ state: 'attached' })
+}
+
+const pages = [
+  '/',
+  '/about',
+  '/activities',
+  '/contact',
+  '/en',
+  '/en/about',
+  '/en/activities',
+  '/en/contact',
+]
+
+test.describe('prerendered pages', () => {
+  // Audit pages as they finally appear: with reduced motion the scroll reveal hides nothing,
+  // otherwise axe reads not-yet-revealed (transparent) blocks as low contrast.
+  test.use({ reducedMotion: 'reduce' })
+
+  for (const path of pages) {
+    test(`${path} has content, metadata and no a11y violations`, async ({ page }) => {
+      const errors: string[] = []
+      page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()))
+      page.on('pageerror', (error) => errors.push(error.message))
+
+      await gotoReady(page, path)
+
+      const isEnglish = path.startsWith('/en')
+      await expect(page.locator('html')).toHaveAttribute('dir', isEnglish ? 'ltr' : 'rtl')
+      await expect(page.locator('html')).toHaveAttribute('lang', isEnglish ? 'en' : 'ar')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
+      await expect(page.locator('meta[name="description"]')).toHaveCount(1)
+
+      // Nothing may stick out sideways: on phones that zooms the whole page out.
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      )
+      expect(overflow).toBe(0)
+
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze()
+      expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+
+      // Hydration must succeed silently (no React mismatch errors).
+      expect(errors).toEqual([])
+    })
+  }
+})
+
+test('the HTML works before JavaScript runs', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  await page.goto('/en/about')
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'A tree rooted in the land, branching towards the future.',
+  )
+  await expect(page).toHaveTitle('About | Ard Al-Sindyan')
+  await context.close()
+})
+
+test('content below the fold reveals as it scrolls into view', async ({ page }) => {
+  await gotoReady(page, '/en/about')
+  const heading = page.getByRole('heading', { name: 'Our Values' })
+  const block = page.locator('[data-reveal]').filter({ has: heading })
+
+  // Waiting off-screen, hidden until it scrolls in…
+  await expect(block).toHaveCSS('opacity', '0')
+  await heading.scrollIntoViewIfNeeded()
+  // …then fully visible and handed back to its own styles.
+  await expect(heading).toBeVisible()
+  await expect(block).toHaveCount(0)
+  await expect(page.locator('[data-reveal-done]').filter({ has: heading })).toHaveCSS(
+    'opacity',
+    '1',
+  )
+})
+
+test('switching language keeps the current page', async ({ page }) => {
+  await gotoReady(page, '/about')
+  await page.getByRole('link', { name: 'Switch to English' }).click()
+
+  await expect(page).toHaveURL('/en/about')
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
+  await expect(page).toHaveTitle('About | Ard Al-Sindyan')
+
+  await page.getByRole('link', { name: /العربية/ }).click()
+  await expect(page).toHaveURL('/about')
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+})
+
+test('navigation moves focus to the new page content', async ({ page, isMobile }) => {
+  await gotoReady(page, '/en')
+  if (isMobile) await page.getByRole('button', { name: 'Menu' }).click()
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Contact' })
+    .filter({ visible: true })
+    .click()
+
+  await expect(page).toHaveURL('/en/contact')
+  await expect(page.locator('main')).toBeFocused()
+  await expect(page).toHaveTitle('Contact | Ard Al-Sindyan')
+})
+
+test('governorate filters are shareable URLs', async ({ page }) => {
+  await gotoReady(page, '/en/activities?region=aqaba')
+  await expect(page.getByRole('region', { name: 'Aqaba' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Northern Jordan Valley' })).toHaveCount(0)
+
+  await page.getByRole('link', { name: 'All governorates' }).click()
+  await expect(page).toHaveURL('/en/activities')
+  await expect(page.getByRole('region', { name: 'Northern Jordan Valley' })).toBeVisible()
+})
+
+test('contact page links to the social profiles in a new tab', async ({ page }) => {
+  await gotoReady(page, '/en/contact')
+
+  for (const name of ['Facebook', 'Instagram']) {
+    const link = page.getByRole('main').getByRole('link', { name: new RegExp(name) })
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', /noopener/)
+    await expect(link).toContainText('@')
+  }
+})
+
+test('unknown URLs show the 404 page', async ({ page }) => {
+  await gotoReady(page, '/en/does-not-exist')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+})

@@ -1,0 +1,115 @@
+/*
+ * SEMANTIC TOKENS — what a colour is FOR, not what it looks like.
+ * Components only use these (bg-surface, text-muted-foreground, bg-inverse…).
+ *
+ * Every background that holds text has a paired -foreground, so contrast is
+ * designed once. Contrast of every pair is checked by `npm run tokens:contrast`.
+ *
+ * The site has a single, light brand theme. Dark sections (vision, footer,
+ * photo overlays) use the `inverse` and `deep` roles rather than a dark mode.
+ */
+:root {
+  --background: var(--color-ivory-50);
+  --foreground: var(--color-forest-900);
+
+  --surface: var(--color-white);
+  --surface-foreground: var(--color-forest-900);
+  --surface-raised: var(--color-white);
+
+  --muted: var(--color-sand-100);
+  --muted-foreground: var(--color-bark-600);
+
+  /* Headlines on light backgrounds */
+  --emphasis: var(--color-forest-700);
+
+  --primary: var(--color-forest-700);
+  --primary-hover: var(--color-forest-900);
+  --primary-foreground: var(--color-ivory-50);
+
+  --secondary: var(--color-sand-300);
+  --secondary-hover: var(--color-sand-400);
+  --secondary-foreground: var(--color-forest-900);
+
+  /* Decorative leaf colour: large numerals, ornaments. Never for body text. */
+  --accent: var(--color-sage-300);
+  --accent-foreground: var(--color-forest-900);
+
+  /* Dark green sections (vision & mission, call-out cards) */
+  --inverse: var(--color-forest-700);
+  --inverse-foreground: var(--color-ivory-50);
+  --inverse-muted-foreground: var(--color-sand-300);
+
+  /* Deepest shade: footer, values band, photo scrims */
+  --deep: var(--color-forest-950);
+  --deep-foreground: var(--color-ivory-50);
+  --deep-muted-foreground: var(--color-sand-300);
+  --deep-accent: var(--color-sage-300);
+
+  --danger: var(--color-red-600);
+  --danger-hover: var(--color-red-700);
+  --danger-foreground: var(--color-white);
+  --danger-subtle: var(--color-red-50);
+
+  --success: var(--color-green-700);
+  --success-foreground: var(--color-white);
+  --success-subtle: var(--color-green-50);
+
+  --warning: var(--color-amber-700);
+  --warning-foreground: var(--color-white);
+  --warning-subtle: var(--color-amber-50);
+
+  --info: var(--color-blue-700);
+  --info-foreground: var(--color-white);
+  --info-subtle: var(--color-blue-50);
+
+  --border: var(--color-sand-300);
+  --border-strong: var(--color-olive-500);
+  --input: var(--color-olive-500);
+  --ring: var(--color-olive-500);
+  --overlay: rgb(0 0 0 / 0.5);
+}
+
+/* Expose the semantic variables as Tailwind utilities (bg-surface, text-primary…). */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-surface-raised: var(--surface-raised);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-emphasis: var(--emphasis);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted-foreground: var(--inverse-muted-foreground);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-deep-muted-foreground: var(--deep-muted-foreground);
+  --color-deep-accent: var(--deep-accent);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+}

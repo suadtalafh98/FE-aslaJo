@@ -1,0 +1,9 @@
+dist
+storybook-static
+playwright-report
+test-results
+node_modules
+public/mockServiceWorker.js
+package-lock.json
+dist-ssr
+public/_headers

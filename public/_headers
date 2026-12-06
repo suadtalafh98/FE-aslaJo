@@ -1,0 +1,19 @@
+# Security & caching headers (Netlify / Cloudflare Pages format).
+# For another host (Vercel, Nginx, S3+CloudFront), port these to its config — see README.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Fingerprinted build assets never change: cache for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML must always be revalidated so deploys show up immediately.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

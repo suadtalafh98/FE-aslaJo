@@ -1,0 +1,128 @@
+/*
+ * Single CSS entry point. Imported once by src/app/main.tsx and by .storybook/preview.tsx.
+ * Layering:  primitives (raw values)  →  semantic (meaning)  →  typography scale
+ * Components use ONLY semantic utilities (bg-surface, text-foreground, text-heading…),
+ * never raw palette classes. Fonts are self-hosted and imported in src/styles/fonts.ts.
+ */
+@import 'tailwindcss';
+
+@import './tokens/primitives.css';
+@import './tokens/semantic.css';
+@import './tokens/typography.css';
+
+/* The page language decides the font stack: Arabic first, or Latin first for /en. */
+:root {
+  --font-body: var(--font-arabic);
+}
+
+:root:lang(en) {
+  --font-body: var(--font-latin);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-body text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Body text is justified site-wide. Headings keep their balanced wrap, and a
+     text-center / text-start utility still wins because utilities sit above base. */
+  p,
+  dd,
+  blockquote {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* Labels, eyebrows and captions are short: justifying them only opens gaps between words. */
+  p:is(.text-eyebrow, .text-label, .text-caption, .text-title, .uppercase) {
+    text-align: start;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  /* Anchor targets clear the sticky header. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Reveal-on-scroll, site-wide. src/shared/lib/scroll-reveal.ts marks blocks with
+ * data-reveal="up|zoom" and adds data-revealed when they enter the viewport.
+ * Progressive enhancement: nothing is hidden until that script sets data-reveal-ready on <html>,
+ * so prerendered HTML, no-JS visitors and reduced-motion users always see every block.
+ *
+ * `reveal` is kept as a marker class: it forces a block to be revealed on its own.
+ */
+@utility reveal {
+  --reveal: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-ready] [data-reveal] {
+    opacity: 0;
+    translate: 0 2.5rem;
+    transition:
+      opacity var(--duration-reveal) var(--ease-emphasized),
+      translate var(--duration-reveal) var(--ease-emphasized),
+      scale var(--duration-reveal) var(--ease-emphasized);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal-ready] [data-reveal='zoom'] {
+    translate: 0 0;
+    scale: 0.94;
+  }
+
+  [data-reveal-ready] [data-reveal][data-revealed] {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Subtle paper texture for alternating sections. */
+@utility bg-dots {
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--color-border) 70%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 6px 6px;
+}

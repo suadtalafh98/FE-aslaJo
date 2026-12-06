@@ -1,0 +1,11 @@
+{
+  "name": "أرض السنديان للتنمية البيئية",
+  "short_name": "أرض السنديان",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

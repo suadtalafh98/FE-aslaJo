@@ -1,0 +1,72 @@
+/*
+ * PRIMITIVE TOKENS — raw values with no meaning attached.
+ * Do not use these directly in components; map them to semantic tokens instead.
+ * Tailwind's default colour palette is cleared so only our tokens exist.
+ *
+ * Palette: the Sindyan oak — forest greens, olive, sage, sand and ivory.
+ */
+@theme {
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Ivory & sand — paper-like light surfaces */
+  --color-ivory-50: oklch(0.97 0.007 100);
+  --color-sand-100: oklch(0.93 0.012 95);
+  --color-sand-200: oklch(0.89 0.02 92);
+  --color-sand-300: oklch(0.86 0.025 90);
+  --color-sand-400: oklch(0.8 0.03 90);
+
+  /* Sage & olive — leaves */
+  --color-sage-300: oklch(0.74 0.06 122);
+  --color-olive-500: oklch(0.53 0.06 133);
+  --color-olive-600: oklch(0.47 0.05 138);
+
+  /* Forest — trunk and deep shade */
+  --color-forest-700: oklch(0.39 0.045 148);
+  --color-forest-800: oklch(0.32 0.03 150);
+  --color-forest-900: oklch(0.27 0.015 150);
+  --color-forest-950: oklch(0.21 0.015 150);
+
+  /* Bark — neutral text */
+  --color-bark-600: oklch(0.45 0.02 140);
+
+  /* Status — 50 is the soft "subtle" background */
+  --color-red-50: oklch(0.971 0.013 17);
+  --color-red-600: oklch(0.52 0.19 27);
+  --color-red-700: oklch(0.46 0.17 27);
+
+  --color-green-50: oklch(0.96 0.03 140);
+  --color-green-700: oklch(0.45 0.09 145);
+
+  --color-amber-50: oklch(0.987 0.022 95);
+  --color-amber-700: oklch(0.52 0.13 55);
+
+  --color-blue-50: oklch(0.97 0.014 240);
+  --color-blue-700: oklch(0.5 0.16 250);
+
+  /* Fonts — self-hosted via @fontsource (see globals.css). */
+  --font-arabic: 'IBM Plex Sans Arabic', 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-latin: 'Manrope Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
+
+  /* Radius — the brand is mostly square; pills for buttons and chips. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-arch: 999px 999px 0 0;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 16px 40px -8px rgb(0 0 0 / 0.2);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 600ms;
+  --duration-reveal: 800ms;
+}

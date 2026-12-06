@@ -1,0 +1,25 @@
+<!doctype html>
+<!--
+  Template for every page. In production `scripts/prerender.mjs` fills in, per route:
+  lang/dir, the document head tags (title, description, canonical, hreflang, Open Graph)
+  and the rendered page. No inline scripts, so the Content-Security-Policy can forbid them.
+  NOTE: never write HTML tag names in angle brackets inside this comment. Vite injects its
+  dev scripts after the first head tag it finds, even one inside a comment.
+-->
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5ef" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!--app-head-->
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>
