@@ -96,7 +96,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal-ready] [data-reveal] {
+  /* Only the script's own values: data-reveal="off" is an opt-out and must stay visible. */
+  [data-reveal-ready] :is([data-reveal='up'], [data-reveal='zoom']) {
     opacity: 0;
     translate: 0 2.5rem;
     transition:
@@ -111,7 +112,7 @@
     scale: 0.94;
   }
 
-  [data-reveal-ready] [data-reveal][data-revealed] {
+  [data-reveal-ready] :is([data-reveal='up'], [data-reveal='zoom'])[data-revealed] {
     opacity: 1;
     translate: 0 0;
     scale: 1;

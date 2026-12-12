@@ -1,7 +1,7 @@
 /**
  * Full Arabic text of the policy brief “From Adaptation to Avoiding Maladaptation”
  * (ASLA, AdaptLab Youth), structured for rendering. Copied verbatim from the original
- * document (public/downloads/asla-policy-brief-ar.md): do not edit the wording here
+ * document (public/downloads/asla-policy-brief-ar.docx): do not edit the wording here
  * without updating that file too.
  */
 
@@ -544,14 +544,15 @@ export const topChallenges = [
 ] as const
 
 /**
- * Downloads served from /public. The Arabic file is byte-for-byte the original
- * document; the English file is generated from brief-en.ts (`npm run brief:en`).
+ * Downloads served from /public. The Arabic file is the original Word document, as
+ * supplied (saved under an ASCII name, offered under its Arabic one); the English
+ * file is generated from brief-en.ts (`npm run brief:en`).
  */
 export const briefDownloads = {
   ar: {
-    url: '/downloads/asla-policy-brief-ar.md',
-    file: 'asla-policy-brief-ar.md',
-    tag: 'MD · AR',
+    url: '/downloads/asla-policy-brief-ar.docx',
+    file: 'موجز_سياسات_سوء_التكيف.docx',
+    tag: 'DOCX · AR',
   },
   en: {
     url: '/downloads/asla-policy-brief-en.md',

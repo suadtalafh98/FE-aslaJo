@@ -11,10 +11,12 @@ const pages = [
   '/',
   '/about',
   '/activities',
+  '/activities/policy-brief',
   '/contact',
   '/en',
   '/en/about',
   '/en/activities',
+  '/en/activities/policy-brief',
   '/en/contact',
 ]
 
@@ -82,6 +84,18 @@ test('content below the fold reveals as it scrolls into view', async ({ page }) 
     'opacity',
     '1',
   )
+})
+
+test('opted-out long text stays visible with animations on', async ({ page }) => {
+  // The brief's full text sets data-reveal="off"; it must never be hidden by the reveal styles.
+  await gotoReady(page, '/activities/policy-brief')
+  const article = page.locator('[data-reveal="off"]')
+  await expect(article).toHaveCSS('opacity', '1')
+
+  const conclusion = page.getByRole('heading', { name: '10. الخلاصة' })
+  await conclusion.scrollIntoViewIfNeeded()
+  await expect(conclusion).toBeVisible()
+  await expect(article).toHaveCSS('opacity', '1')
 })
 
 test('switching language keeps the current page', async ({ page }) => {
