@@ -1,8 +1,6 @@
-import logoSrc from '@/shared/assets/brand/asla-logo.png'
 import { cn } from '@/shared/lib/cn'
 
-/** The ASLA wordmark: transparent PNG cropped to the artwork, from the association's files. */
-export const brandLogo = { src: logoSrc, width: 247, height: 113 } as const
+import { brandLogo } from './brand-logo-asset'
 
 interface BrandLogoProps {
   /** Usually the association's name; pass '' only when a sibling already names it. */
