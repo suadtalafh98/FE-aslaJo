@@ -12,11 +12,13 @@ const pages = [
   '/about',
   '/activities',
   '/activities/policy-brief',
+  '/activities/adaptlab-youth',
   '/contact',
   '/en',
   '/en/about',
   '/en/activities',
   '/en/activities/policy-brief',
+  '/en/activities/adaptlab-youth',
   '/en/contact',
 ]
 

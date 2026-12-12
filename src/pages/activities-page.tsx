@@ -1,4 +1,5 @@
 import { activitiesHeroImage, ActivitiesTabs } from '@/features/activities'
+import { ProjectCard } from '@/features/adaptlab'
 import { socialImage } from '@/shared/assets'
 import { useCopy, type Localized } from '@/shared/i18n'
 import { usePageMeta } from '@/shared/seo'
@@ -38,7 +39,8 @@ export function ActivitiesPage() {
         </Text>
       </PageHero>
 
-      <Container className="py-16 lg:py-24">
+      <Container className="grid gap-16 py-16 lg:gap-24 lg:py-24">
+        <ProjectCard />
         <ActivitiesTabs />
       </Container>
     </>

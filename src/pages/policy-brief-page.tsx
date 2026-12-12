@@ -1,5 +1,4 @@
 import { ArrowRight, Download } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { activitiesHeroImage } from '@/features/activities'
@@ -9,7 +8,7 @@ import { env } from '@/shared/config/env'
 import { site } from '@/shared/config/site'
 import { useCopy, useLocale, type Localized } from '@/shared/i18n'
 import { JsonLd, usePageMeta } from '@/shared/seo'
-import { Button, Container, Eyebrow, Text } from '@/shared/ui'
+import { Button, Container, Eyebrow, Stat, Text } from '@/shared/ui'
 
 import { PageHero } from './components/page-hero'
 
@@ -166,7 +165,14 @@ export function PolicyBriefPage() {
         </Text>
         <div className="mt-4 grid gap-1 border-t border-inverse-foreground/20 pt-6 text-caption text-inverse-muted-foreground">
           <p>{t.preparedBy}</p>
-          <p>{t.project}</p>
+          <p>
+            <Link
+              to={to('/activities/adaptlab-youth')}
+              className="underline underline-offset-4 hover:text-inverse-foreground"
+            >
+              {t.project}
+            </Link>
+          </p>
         </div>
       </PageHero>
 
@@ -187,12 +193,24 @@ export function PolicyBriefPage() {
           <div className="grid content-start gap-6">
             <h2 className="text-label font-bold">{t.stats.heading}</h2>
             <dl className="grid grid-cols-2 gap-x-6">
-              <Stat value={briefStats.respondents} label={t.stats.respondents} />
-              <Stat value={briefStats.adopted} label={t.stats.adopted} />
-              <Stat value={briefStats.improved} label={t.stats.improved(briefStats.adopted)} />
+              <Stat value={briefStats.respondents} label={t.stats.respondents} className="py-6" />
+              <Stat
+                value={briefStats.adopted}
+                label={t.stats.adopted}
+                delay={150}
+                className="py-6"
+              />
+              <Stat
+                value={briefStats.improved}
+                label={t.stats.improved(briefStats.adopted)}
+                delay={300}
+                className="py-6"
+              />
               <Stat
                 value={briefStats.wantFinance}
                 label={t.stats.wantFinance(briefStats.respondents)}
+                delay={450}
+                className="py-6"
               />
             </dl>
             <p className="border-s-2 border-foreground ps-4 text-caption text-muted-foreground">
@@ -260,16 +278,5 @@ export function PolicyBriefPage() {
         </Container>
       </section>
     </>
-  )
-}
-
-function Stat({ value, label }: { value: number; label: ReactNode }) {
-  return (
-    <div className="grid gap-2 border-t border-border py-6">
-      <dt className="order-2 text-caption text-muted-foreground">{label}</dt>
-      <dd className="order-1 text-display leading-none font-bold text-emphasis tabular-nums">
-        {value}
-      </dd>
-    </div>
   )
 }

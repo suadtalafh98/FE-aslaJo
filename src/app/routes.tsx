@@ -27,6 +27,11 @@ const pages: RouteObject[] = [
     lazy: () => import('@/pages/policy-brief-page').then((m) => ({ Component: m.PolicyBriefPage })),
   },
   {
+    path: 'activities/adaptlab-youth',
+    lazy: () =>
+      import('@/pages/adaptlab-youth-page').then((m) => ({ Component: m.AdaptLabYouthPage })),
+  },
+  {
     path: 'contact',
     lazy: () => import('@/pages/contact-page').then((m) => ({ Component: m.ContactPage })),
   },
@@ -57,5 +62,6 @@ export const prerenderPaths = [
   '/about',
   '/activities',
   '/activities/policy-brief',
+  '/activities/adaptlab-youth',
   '/contact',
 ] as const
