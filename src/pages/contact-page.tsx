@@ -1,7 +1,7 @@
 import { socialImage } from '@/shared/assets'
 import { useCopy, type Localized } from '@/shared/i18n'
 import { usePageMeta } from '@/shared/seo'
-import { Container, Eyebrow, SocialLinks, Text, TreeRings } from '@/shared/ui'
+import { ContactDetails, Container, Eyebrow, SocialLinks, Text, TreeRings } from '@/shared/ui'
 
 const content = {
   ar: {
@@ -14,8 +14,9 @@ const content = {
     title: 'كل خطوة نحو بيئة أفضل تبدأ بالتواصل.',
     direct: {
       title: 'تواصل معنا مباشرة',
-      body: 'راسلنا عبر فيسبوك أو إنستغرام للاستفسار عن التطوع والتعاون والمبادرات البيئية، وتابع أخبار أرض السنديان وأنشطتها.',
+      body: 'راسلنا عبر البريد الإلكتروني أو اتصل بنا أو زرنا في مقرنا في إربد للاستفسار عن التطوع والتعاون والمبادرات البيئية.',
     },
+    follow: 'تابع أخبار أرض السنديان وأنشطتها',
     newTab: '(يفتح في نافذة جديدة)',
   },
   en: {
@@ -28,8 +29,9 @@ const content = {
     title: 'Every Step Towards a Better Environment Begins with Connection.',
     direct: {
       title: 'Reach us directly',
-      body: "Message us on Facebook or Instagram about volunteering, collaboration and environmental initiatives, and follow Ard Al-Sindyan's news and activities.",
+      body: 'Email us, call us, or visit our office in Irbid to ask about volunteering, collaboration and environmental initiatives.',
     },
+    follow: "Follow Ard Al-Sindyan's news and activities",
     newTab: '(opens in a new tab)',
   },
 } satisfies Localized<{
@@ -37,6 +39,7 @@ const content = {
   eyebrow: string
   title: string
   direct: { title: string; body: string }
+  follow: string
   newTab: string
 }>
 
@@ -67,7 +70,13 @@ export function ContactPage() {
               {t.direct.body}
             </Text>
           </div>
-          <SocialLinks variant="rows" newTabLabel={t.newTab} />
+          <ContactDetails variant="rows" newTabLabel={t.newTab} />
+          <div className="grid gap-4">
+            <Text variant="label" tone="muted" as="h2">
+              {t.follow}
+            </Text>
+            <SocialLinks variant="rows" newTabLabel={t.newTab} />
+          </div>
         </div>
       </Container>
     </section>

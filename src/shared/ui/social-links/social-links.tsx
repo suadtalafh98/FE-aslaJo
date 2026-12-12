@@ -4,14 +4,6 @@ import type { ComponentProps } from 'react'
 import { site } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
 
-function FacebookIcon(props: ComponentProps<'svg'>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.2C16.6 2.1 15.4 2 14 2c-2.9 0-4.6 1.7-4.6 4.8v1.7H6.5v3.6h2.9V22H14v-9.9h2.9l.5-3.6H14Z" />
-    </svg>
-  )
-}
-
 function InstagramIcon(props: ComponentProps<'svg'>) {
   return (
     <svg
@@ -35,10 +27,7 @@ function handleOf(href: string) {
   return path ? `@${path}` : href
 }
 
-const networks = [
-  { name: 'Facebook', href: site.social.facebook, Icon: FacebookIcon },
-  { name: 'Instagram', href: site.social.instagram, Icon: InstagramIcon },
-] as const
+const networks = [{ name: 'Instagram', href: site.social.instagram, Icon: InstagramIcon }] as const
 
 export interface SocialLinksProps {
   /**

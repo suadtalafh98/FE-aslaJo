@@ -25,7 +25,6 @@ interface LayoutCopy {
     explore: string
     follow: string
     contact: string
-    contactSoon: string
     rights: string
   }
   newTab: string
@@ -52,7 +51,6 @@ export const layoutContent = {
       explore: 'استكشف',
       follow: 'تابعنا',
       contact: 'التواصل',
-      contactSoon: 'معلومات التواصل ستُضاف قريباً.',
       rights: 'جميع الحقوق محفوظة.',
     },
     newTab: '(يفتح في نافذة جديدة)',
@@ -78,7 +76,6 @@ export const layoutContent = {
       explore: 'Explore',
       follow: 'Follow',
       contact: 'Contact',
-      contactSoon: 'Contact details coming soon.',
       rights: 'All rights reserved.',
     },
     newTab: '(opens in a new tab)',

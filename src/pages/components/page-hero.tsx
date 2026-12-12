@@ -8,6 +8,8 @@ interface PageHeroProps {
   picture: Picture
   /** Decorative backdrop: "" keeps it out of the accessibility tree. */
   alt?: string
+  /** Shown above the eyebrow, e.g. a back link. */
+  kicker?: ReactNode
   eyebrow: string
   title: ReactNode
   children?: ReactNode
@@ -18,6 +20,7 @@ interface PageHeroProps {
 export function PageHero({
   picture,
   alt = '',
+  kicker,
   eyebrow,
   title,
   children,
@@ -39,6 +42,7 @@ export function PageHero({
       <TreeRings className="absolute -start-24 -top-24 -z-10 size-[26rem] text-inverse-foreground/20" />
 
       <Container className="grid gap-6 py-24 sm:py-32 lg:py-40">
+        {kicker}
         <Eyebrow tone="inverse">{eyebrow}</Eyebrow>
         <h1 id="page-title" className="max-w-4xl text-heading">
           {title}

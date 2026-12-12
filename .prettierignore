@@ -7,3 +7,5 @@ public/mockServiceWorker.js
 package-lock.json
 dist-ssr
 public/_headers
+# Published documents, served as-is
+public/downloads

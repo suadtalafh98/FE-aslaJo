@@ -1,4 +1,5 @@
-import { images, socialImage } from '@/shared/assets'
+import { fieldPhoto } from '@/features/activities'
+import { socialImage } from '@/shared/assets'
 import { useCopy, type Localized } from '@/shared/i18n'
 import { usePageMeta } from '@/shared/seo'
 import { BranchLine, Container, OrnamentalNumber, ResponsiveImage, Text } from '@/shared/ui'
@@ -55,7 +56,7 @@ const content = {
         { term: 'الأوراق', meaning: 'المبادرات والأنشطة' },
         { term: 'الثمار', meaning: 'الأثر في المجتمع' },
       ],
-      imageAlt: 'شتلة سنديان صغيرة بجذورها في التربة',
+      imageAlt: 'ميسّرة من أرض السنديان تدير جلسة نقاش جماعية في وادي الأردن الشمالي',
     },
     objectives: {
       eyebrow: 'ما نسعى إليه',
@@ -107,7 +108,8 @@ const content = {
         { term: 'Leaves', meaning: 'initiatives & activities' },
         { term: 'Fruits', meaning: 'community impact' },
       ],
-      imageAlt: 'A young oak seedling with its roots in the soil',
+      imageAlt:
+        'An Ard Al-Sindyan facilitator leading a group discussion in the Northern Jordan Valley',
     },
     objectives: {
       eyebrow: 'What we work towards',
@@ -134,7 +136,7 @@ export function AboutPage() {
 
   return (
     <>
-      <PageHero picture={images.heroOak} eyebrow={t.hero.eyebrow} title={t.hero.title} />
+      <PageHero picture={fieldPhoto('aqaba', 4)} eyebrow={t.hero.eyebrow} title={t.hero.title} />
 
       {/* ── Who we are ───────────────────────────────────────────────────── */}
       <section aria-labelledby="who-title" className="py-24 lg:py-32">
@@ -180,7 +182,7 @@ export function AboutPage() {
             </dl>
           </div>
           <ResponsiveImage
-            picture={images.roots}
+            picture={fieldPhoto('northern-jordan-valley', 1)}
             alt={t.oak.imageAlt}
             sizes="(min-width: 1024px) 28rem, 90vw"
             pictureClassName="reveal mx-auto block aspect-[4/5] w-full max-w-md overflow-hidden rounded-arch"

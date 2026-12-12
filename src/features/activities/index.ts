@@ -10,4 +10,10 @@ export {
   type Activity,
   type ActivityCategory,
 } from './model/activities'
-export { activitiesHeroImage, regions, type Region, type RegionId } from './model/field-sessions'
+export {
+  activitiesHeroImage,
+  fieldPhoto,
+  regions,
+  type Region,
+  type RegionId,
+} from './model/field-sessions'

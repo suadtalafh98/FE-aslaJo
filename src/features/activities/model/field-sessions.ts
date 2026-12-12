@@ -2,9 +2,9 @@ import type { Picture } from '@/shared/assets'
 import type { Localized } from '@/shared/i18n'
 
 /**
- * Field-session photography, grouped by region. Owned by the activities feature on
- * purpose: other pages use the brand photos in '@/shared/assets', and the module
- * boundaries keep these photos from leaking elsewhere.
+ * Field-session photography, grouped by region. Owned by the activities feature; other
+ * pages reach these photos only through the feature's public API (`fieldPhoto`,
+ * `activitiesHeroImage`), never by importing the files directly.
  *
  * To add a photo, drop a web-sized JPEG (≤ 2000px, EXIF stripped) into the region's
  * folder under ../assets. It is picked up automatically, in file-name order, and
@@ -103,5 +103,17 @@ export const regions: readonly Region[] = (Object.keys(globs) as RegionId[]).map
   copy: regionCopy[id],
 }))
 
+/**
+ * One field photo by region and its 1-based number in the file name, e.g.
+ * `fieldPhoto('aqaba', 1)` → aqaba-01.jpg. Throws at load time if the file is missing,
+ * so a renamed or deleted photo breaks the build instead of rendering a blank image.
+ */
+export function fieldPhoto(region: RegionId, n: number): Picture {
+  const file = `../assets/${region}/${region}-${String(n).padStart(2, '0')}.jpg`
+  const photo = globs[region][file]
+  if (!photo) throw new Error(`Missing field photo: ${file}`)
+  return photo
+}
+
 /** Banner photo for the activities page: the wide shot of the Aqaba session hall. */
-export const activitiesHeroImage: Picture = regions[0]!.photos[0]!
+export const activitiesHeroImage: Picture = fieldPhoto('aqaba', 1)

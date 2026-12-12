@@ -1,8 +1,8 @@
 import { ArrowLeft, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { FieldGallery } from '@/features/activities'
-import { images, socialImage } from '@/shared/assets'
+import { FieldGallery, fieldPhoto } from '@/features/activities'
+import { socialImage } from '@/shared/assets'
 import { env } from '@/shared/config/env'
 import { site } from '@/shared/config/site'
 import { useCopy, useLocale, type Localized } from '@/shared/i18n'
@@ -19,6 +19,7 @@ import {
   TreeRings,
 } from '@/shared/ui'
 
+import { PolicyBriefBanner } from './components/policy-brief-banner'
 import { SectionIntro } from './components/section-intro'
 import { VisionMission } from './components/vision-mission'
 
@@ -65,14 +66,14 @@ const content = {
       primary: 'اكتشف عالم أرض السنديان',
       secondary: 'تعرّف على أنشطتنا',
       scroll: 'مرّر للأسفل',
-      imageAlt: 'غابة سنديان أردنية عند شروق الشمس',
+      imageAlt: 'جلسة حوارية مجتمعية نظمتها أرض السنديان في العقبة',
     },
     roots: {
       eyebrow: 'الجذور',
       title: 'كل تغيير يبدأ من جذور صغيرة.',
       body: 'أرض السنديان للتنمية البيئية جمعية شبابية بيئية بقيادة نسائية، مقرها محافظة إربد، تعمل على تمكين النساء والشباب والفئات الأكثر هشاشة في الأردن من التكيف مع التغيرات المناخية، والمشاركة في متابعة السياسات الوطنية وصنع القرارات المناخية.',
       cta: 'تعرّف علينا',
-      imageAlt: 'شتلة سنديان صغيرة بجذورها في التربة',
+      imageAlt: 'متطوعة من أرض السنديان تحاور سيدات من المجتمع المحلي في وادي الأردن الأوسط',
     },
     branches: {
       eyebrow: 'الأغصان',
@@ -105,12 +106,12 @@ const content = {
       body: 'نؤمن أن التغيير الحقيقي يبدأ عندما تتحول المعرفة إلى سلوك، والوعي إلى مشاركة، والعمل الفردي إلى أثر جماعي.',
       cta: 'كن جزءاً من أرض السنديان',
       motto: 'متجذّرون في الطبيعة، ننمو من أجل المستقبل.',
-      imageAlt: 'مجموعة من المشاركين يستكشفون النباتات البرية',
+      imageAlt: 'أبناء المجتمع المحلي يشاركون في جلسة حوارية في العقبة',
     },
     closing: {
       title: 'لنحافظ على الطبيعة... من أجل الغد.',
       cta: 'تواصل معنا',
-      imageAlt: 'شجرة سنديان وحيدة على تلال الأردن عند الغروب',
+      imageAlt: 'ميسّرة تتحدث إلى المشاركين أمام لافتة أرض السنديان في العقبة',
     },
   },
   en: {
@@ -126,14 +127,14 @@ const content = {
       primary: 'Explore Ard Al-Sindyan',
       secondary: 'Discover Our Activities',
       scroll: 'Scroll',
-      imageAlt: 'A Jordanian oak forest at sunrise',
+      imageAlt: 'A community dialogue session run by Ard Al-Sindyan in Aqaba',
     },
     roots: {
       eyebrow: 'Roots',
       title: 'Every Change Begins with Small Roots.',
       body: 'Ard Al-Sindyan for Environmental Development is a women-led youth environmental association based in Irbid Governorate, empowering women, youth, and the most vulnerable groups in Jordan to adapt to climate change and to take part in monitoring national policies and shaping climate decisions.',
       cta: 'Get to know us',
-      imageAlt: 'A young oak seedling with its roots in the soil',
+      imageAlt: 'An Ard Al-Sindyan volunteer talking with local women in the Central Jordan Valley',
     },
     branches: {
       eyebrow: 'Branches',
@@ -170,15 +171,26 @@ const content = {
       body: 'We believe meaningful change begins when knowledge becomes action, awareness becomes participation, and individual efforts grow into collective impact.',
       cta: 'Be Part of Ard Al-Sindyan',
       motto: 'Rooted in Nature. Growing for Tomorrow.',
-      imageAlt: 'A group of participants exploring wild plants',
+      imageAlt: 'Local residents taking part in a dialogue session in Aqaba',
     },
     closing: {
       title: "Let's Protect Nature. For Tomorrow.",
       cta: 'Get in Touch',
-      imageAlt: 'A lone oak tree on the hills of Jordan at sunset',
+      imageAlt:
+        'A facilitator addressing participants in front of the Ard Al-Sindyan banner in Aqaba',
     },
   },
 } satisfies Localized<HomeCopy>
+
+/** Home page photography, chosen from the field-session photos. */
+const photos = {
+  hero: fieldPhoto('aqaba', 1),
+  roots: fieldPhoto('central-jordan-valley', 1),
+  branchWide: fieldPhoto('northern-jordan-valley', 3),
+  branchSmall: fieldPhoto('aqaba', 7),
+  fruits: fieldPhoto('aqaba', 12),
+  closing: fieldPhoto('aqaba', 3),
+}
 
 const arrow = <ArrowLeft aria-hidden data-directional />
 
@@ -188,7 +200,7 @@ const branchStyles = [
     card: 'bg-deep text-deep-foreground lg:col-span-7',
     number: 'text-accent',
     body: 'text-deep-muted-foreground',
-    image: images.heroOak,
+    image: photos.branchWide,
   },
   {
     card: 'bg-secondary text-secondary-foreground lg:col-span-5',
@@ -199,7 +211,7 @@ const branchStyles = [
     card: 'border border-border bg-surface text-surface-foreground lg:col-span-5',
     number: 'text-accent',
     body: 'text-muted-foreground',
-    image: images.art,
+    image: photos.branchSmall,
   },
   {
     card: 'bg-inverse text-inverse-foreground lg:col-span-7',
@@ -225,6 +237,14 @@ export function HomePage() {
           description: t.meta.description,
           areaServed: { '@type': 'Country', name: 'Jordan' },
           sameAs: Object.values(site.social),
+          email: site.email,
+          telephone: site.phone.href.replace('tel:', ''),
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: site.address.street[locale],
+            addressLocality: site.address.locality[locale],
+            addressCountry: 'JO',
+          },
         }}
       />
 
@@ -234,7 +254,7 @@ export function HomePage() {
         className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-deep text-inverse-foreground"
       >
         <ResponsiveImage
-          picture={images.heroOak}
+          picture={photos.hero}
           alt={t.hero.imageAlt}
           sizes="100vw"
           priority
@@ -283,6 +303,8 @@ export function HomePage() {
         </a>
       </section>
 
+      <PolicyBriefBanner />
+
       {/* ── Roots ────────────────────────────────────────────────────────── */}
       <section id="roots" aria-labelledby="roots-title" className="overflow-hidden py-24 lg:py-36">
         <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
@@ -300,7 +322,7 @@ export function HomePage() {
           </div>
           <div className="relative mx-auto w-full max-w-md reveal">
             <ResponsiveImage
-              picture={images.roots}
+              picture={photos.roots}
               alt={t.roots.imageAlt}
               sizes="(min-width: 1024px) 28rem, 90vw"
               pictureClassName="block aspect-[4/5] overflow-hidden rounded-arch"
@@ -413,7 +435,7 @@ export function HomePage() {
           </div>
           <figure className="relative pb-12 reveal">
             <ResponsiveImage
-              picture={images.community}
+              picture={photos.fruits}
               alt={t.fruits.imageAlt}
               sizes="(min-width: 1024px) 55vw, 100vw"
               pictureClassName="block aspect-[3/2] overflow-hidden rounded-e-[12rem]"
@@ -432,7 +454,7 @@ export function HomePage() {
         className="relative isolate overflow-hidden bg-deep text-inverse-foreground"
       >
         <ResponsiveImage
-          picture={images.closing}
+          picture={photos.closing}
           alt={t.closing.imageAlt}
           sizes="100vw"
           pictureClassName="absolute inset-0 -z-20"

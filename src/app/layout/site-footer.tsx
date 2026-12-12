@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 
 import { site } from '@/shared/config/site'
 import { useCopy, useLocale } from '@/shared/i18n'
-import { BrandMark, Container, SocialLinks } from '@/shared/ui'
+import { BrandMark, ContactDetails, Container, SocialLinks } from '@/shared/ui'
 
 import { layoutContent, navItems } from './content'
 
@@ -49,7 +49,7 @@ export function SiteFooter() {
 
         <div className="grid content-start gap-4">
           <FooterHeading>{t.footer.contact}</FooterHeading>
-          <p className="text-deep-muted-foreground">{t.footer.contactSoon}</p>
+          <ContactDetails newTabLabel={t.newTab} className="text-deep-muted-foreground" />
         </div>
       </Container>
 

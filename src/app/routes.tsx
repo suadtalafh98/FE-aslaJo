@@ -23,6 +23,10 @@ const pages: RouteObject[] = [
     lazy: () => import('@/pages/activities-page').then((m) => ({ Component: m.ActivitiesPage })),
   },
   {
+    path: 'activities/policy-brief',
+    lazy: () => import('@/pages/policy-brief-page').then((m) => ({ Component: m.PolicyBriefPage })),
+  },
+  {
     path: 'contact',
     lazy: () => import('@/pages/contact-page').then((m) => ({ Component: m.ContactPage })),
   },
@@ -48,4 +52,10 @@ export const routes: RouteObject[] = [
 ]
 
 /** Locale-neutral paths that are prerendered to static HTML (each in every locale). */
-export const prerenderPaths = ['/', '/about', '/activities', '/contact'] as const
+export const prerenderPaths = [
+  '/',
+  '/about',
+  '/activities',
+  '/activities/policy-brief',
+  '/contact',
+] as const

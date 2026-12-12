@@ -121,10 +121,29 @@ test('governorate filters are shareable URLs', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'Northern Jordan Valley' })).toBeVisible()
 })
 
+test('contact page lists email, phone and address', async ({ page }) => {
+  await gotoReady(page, '/en/contact')
+  const main = page.getByRole('main')
+
+  await expect(main.getByRole('link', { name: /info@asla-jo\.org/ })).toHaveAttribute(
+    'href',
+    'mailto:info@asla-jo.org',
+  )
+  await expect(main.getByRole('link', { name: /\+962 7 8111 9345/ })).toHaveAttribute(
+    'href',
+    'tel:+962781119345',
+  )
+  await expect(main.getByRole('link', { name: /King Abdullah II Street/ })).toHaveAttribute(
+    'target',
+    '_blank',
+  )
+})
+
 test('contact page links to the social profiles in a new tab', async ({ page }) => {
   await gotoReady(page, '/en/contact')
 
-  for (const name of ['Facebook', 'Instagram']) {
+  await expect(page.getByRole('link', { name: /Facebook/ })).toHaveCount(0)
+  for (const name of ['Instagram']) {
     const link = page.getByRole('main').getByRole('link', { name: new RegExp(name) })
     await expect(link).toHaveAttribute('target', '_blank')
     await expect(link).toHaveAttribute('rel', /noopener/)

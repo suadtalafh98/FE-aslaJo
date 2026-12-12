@@ -21,6 +21,7 @@
     "build-storybook": "storybook build",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run tokens:contrast && npm run test:run && npm run build",
     "tokens:contrast": "node scripts/check-contrast.mjs",
+    "brief:en": "node scripts/build-brief-en.ts",
     "build:e2e": "tsc -b && vite build --mode e2e && vite build --ssr src/app/entry-server.tsx --outDir dist-ssr --mode e2e && node scripts/prerender.mjs --mode e2e"
   },
   "dependencies": {
