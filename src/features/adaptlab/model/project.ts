@@ -1,9 +1,9 @@
 import type { Picture } from '@/shared/assets'
 import type { Localized } from '@/shared/i18n'
+import { brandLogo } from '@/shared/ui'
 
 import interviewCentralValley from '../assets/interview-central-valley.jpg?responsive'
 import logoAnnaLindh from '../assets/logo-anna-lindh-foundation.png'
-import logoAsla from '../assets/logo-asla.png'
 import logoEu from '../assets/logo-eu-cofunded.png'
 import sessionAqabaOg from '../assets/session-aqaba.jpg?og'
 import sessionAqaba from '../assets/session-aqaba.jpg?responsive'
@@ -28,7 +28,7 @@ export const projectPhotos = {
 export const projectSocialImage = sessionAqabaOg
 
 export const partnerLogos = {
-  asla: { src: logoAsla, width: 259, height: 150 },
+  asla: brandLogo,
   annaLindh: { src: logoAnnaLindh, width: 617, height: 324 },
   eu: { src: logoEu, width: 270, height: 148 },
 } as const

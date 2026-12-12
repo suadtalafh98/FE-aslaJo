@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 
 import { site } from '@/shared/config/site'
 import { useCopy, useLocale } from '@/shared/i18n'
-import { BrandMark, ContactDetails, Container, SocialLinks } from '@/shared/ui'
+import { BrandLogo, ContactDetails, Container, SocialLinks } from '@/shared/ui'
 
 import { layoutContent, navItems } from './content'
 
@@ -18,10 +18,7 @@ export function SiteFooter() {
     <footer className="bg-deep text-deep-foreground">
       <Container className="grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr_1fr] lg:py-20">
         <div className="grid content-start gap-4">
-          <p className="flex items-center gap-3 text-title font-bold">
-            <BrandMark />
-            {site.shortName[locale]}
-          </p>
+          <BrandLogo tone="light" alt={site.legalName[locale]} className="h-16" />
           <p className="max-w-sm text-deep-muted-foreground">{t.footer.about}</p>
           <p className="text-label text-deep-accent">{t.footer.motto}</p>
         </div>

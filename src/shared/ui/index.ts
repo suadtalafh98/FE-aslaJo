@@ -3,6 +3,7 @@
  * Every module here is side-effect free, so unused components are tree-shaken.
  */
 export * from './badge'
+export * from './brand-logo'
 export * from './button'
 export * from './container'
 export * from './dialog'
