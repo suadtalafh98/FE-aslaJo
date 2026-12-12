@@ -68,6 +68,9 @@ export default defineConfig(({ mode }) => {
     build: {
       // Keep fonts and images as files so the CSP needs no `data:` sources.
       assetsInlineLimit: 0,
+      // dist/.vite/manifest.json: lets the prerenderer preload each page's own chunks.
+      // Read and then deleted by scripts/prerender.mjs; never deployed.
+      manifest: true,
     },
     test: {
       globals: true,

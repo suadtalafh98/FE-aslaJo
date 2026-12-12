@@ -76,11 +76,14 @@ docs/adr/           Architecture decision records — read these first
 
 ## Deployment
 
-`npm run build` outputs a fully static `dist/`. Netlify and Cloudflare Pages read `dist/_headers` automatically. For Vercel set `"cleanUrls": true` and port the headers to `vercel.json`. Serve `404.html` for unknown paths.
+`npm run build` outputs a fully static `dist/`. Each page is its own prerendered file (`/about` → `about.html`), which also preloads that page's code chunks.
+
+- **nginx (asla-jo.org)**: use `deploy/nginx/` — clean URLs (`$uri.html`, never a fallback to `index.html`), HTTP/2, gzip, one-year caching for `/assets/`, security headers, www → apex. Install steps are at the top of `asla-jo.org.conf`.
+- Netlify and Cloudflare Pages read `dist/_headers` automatically. For Vercel set `"cleanUrls": true` and port the headers to `vercel.json`.
+- Serve `404.html` for unknown paths. Keep `public/_headers` and `deploy/nginx/security-headers.conf` in step.
 
 ## Open items
 
-- Replace `VITE_SITE_URL=https://www.example.org` with the real domain.
 - Provide the real contact API (`POST /api/contact` → `201 { id }`, `422`, `429`) — contract in `src/features/contact/model/contact-schema.ts`.
 - Contact details for the footer (currently "coming soon", as in the design).
 - Photos come from the Lovable prototype — confirm usage rights or replace them in `src/shared/assets/images/`.

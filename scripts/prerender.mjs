@@ -41,10 +41,45 @@ async function readSiteUrlFromEnvFile() {
   return 'http://localhost:4173'
 }
 
-function fillTemplate({ html, head, lang, dir }, path) {
+/**
+ * Route chunks are lazy-loaded, so without help the browser only finds them after the
+ * main script has downloaded and run: a request chain of several round trips. Each page's
+ * HTML therefore preloads its own chunk and that chunk's static imports.
+ *
+ * Page modules follow the naming convention src/pages/<last path segment>-page.tsx
+ * ('/' → home-page). A page missing from the manifest fails the build.
+ */
+const manifestFile = join(distDir, '.vite', 'manifest.json')
+const manifest = JSON.parse(await readFile(manifestFile, 'utf8'))
+
+function pageModule(neutralPath) {
+  const name = neutralPath === '/' ? 'home' : neutralPath.split('/').pop()
+  return name === '404' ? 'src/pages/not-found-page.tsx' : `src/pages/${name}-page.tsx`
+}
+
+function preloadTags(neutralPath) {
+  const entry = pageModule(neutralPath)
+  if (!manifest[entry]) throw new Error(`No chunk for ${neutralPath}: ${entry} not in manifest`)
+
+  const files = new Set()
+  const visit = (key) => {
+    const chunk = manifest[key]
+    if (!chunk || files.has(chunk.file)) return
+    files.add(chunk.file)
+    for (const dep of chunk.imports ?? []) visit(dep)
+  }
+  visit(entry)
+
+  return [...files]
+    .filter((file) => !template.includes(`/${file}"`)) // already preloaded by index.html
+    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
+    .join('\n    ')
+}
+
+function fillTemplate({ html, head, lang, dir }, path, neutralPath) {
   return template
     .replace(/<html lang="[^"]*" dir="[^"]*">/, `<html lang="${lang}" dir="${dir}">`)
-    .replace('<!--app-head-->', head)
+    .replace('<!--app-head-->', `${head}\n    ${preloadTags(neutralPath)}`)
     .replace(
       '<div id="root"><!--app-html--></div>',
       `<div id="root" data-prerendered-path="${path}">${html}</div>`,
@@ -71,7 +106,7 @@ for (const locale of locales) {
     const path = localizePath(neutralPath, locale)
     const result = await render(path)
     if (result.status !== 200) throw new Error(`${path} rendered with status ${result.status}`)
-    await write(outputFile(path), fillTemplate(result, path))
+    await write(outputFile(path), fillTemplate(result, path, neutralPath))
     pages.push({ neutralPath, path })
     console.log(`  ✓ ${path}`)
   }
@@ -79,7 +114,10 @@ for (const locale of locales) {
 
 // 404 page — static hosts (Netlify, Cloudflare Pages, GitHub Pages…) serve it for unknown URLs.
 const notFoundPath = '/404'
-await write(join(distDir, '404.html'), fillTemplate(await render(notFoundPath), notFoundPath))
+await write(
+  join(distDir, '404.html'),
+  fillTemplate(await render(notFoundPath), notFoundPath, notFoundPath),
+)
 console.log('  ✓ 404.html')
 
 // Sitemap with hreflang alternates, so search engines pair the Arabic and English pages.
@@ -112,5 +150,6 @@ console.log('  ✓ sitemap.xml, robots.txt')
 
 // The server bundle is a build tool only; never deploy it. Same for the mock-API worker.
 await rm(ssrDir, { recursive: true, force: true })
+await rm(join(distDir, '.vite'), { recursive: true, force: true })
 if (mode === 'production') await rm(join(distDir, 'mockServiceWorker.js'), { force: true })
 console.log(`Prerendered ${pages.length} pages for ${siteUrl}`)
