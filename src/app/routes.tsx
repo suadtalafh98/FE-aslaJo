@@ -1,5 +1,7 @@
 import type { RouteObject } from 'react-router'
 
+// Only the slugs are used here; tree-shaking keeps the article data in the lazy news chunks.
+import { newsSlugs } from '@/features/news'
 import { ErrorPage } from '@/pages/error-page'
 
 import { RootLayout } from './layout/root-layout'
@@ -30,6 +32,14 @@ const pages: RouteObject[] = [
     path: 'activities/adaptlab-youth',
     lazy: () =>
       import('@/pages/adaptlab-youth-page').then((m) => ({ Component: m.AdaptLabYouthPage })),
+  },
+  {
+    path: 'news',
+    lazy: () => import('@/pages/news-page').then((m) => ({ Component: m.NewsPage })),
+  },
+  {
+    path: 'news/:slug',
+    lazy: () => import('@/pages/news-article-page').then((m) => ({ Component: m.NewsArticlePage })),
   },
   {
     path: 'contact',
@@ -63,5 +73,7 @@ export const prerenderPaths = [
   '/activities',
   '/activities/policy-brief',
   '/activities/adaptlab-youth',
+  '/news',
+  ...newsSlugs.map((slug) => `/news/${slug}` as const),
   '/contact',
 ] as const

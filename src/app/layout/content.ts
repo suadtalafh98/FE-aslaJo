@@ -5,6 +5,7 @@ export const navItems = [
   { path: '/', key: 'home' },
   { path: '/about', key: 'about' },
   { path: '/activities', key: 'activities' },
+  { path: '/news', key: 'news' },
   { path: '/contact', key: 'contact' },
 ] as const
 
@@ -41,6 +42,7 @@ export const layoutContent = {
       home: 'الرئيسية',
       about: 'من نحن',
       activities: 'أنشطتنا ومبادراتنا',
+      news: 'الأخبار',
       contact: 'تواصل معنا',
     },
     switchLanguage: 'Switch to English',
@@ -65,6 +67,7 @@ export const layoutContent = {
       home: 'Home',
       about: 'About',
       activities: 'Activities',
+      news: 'News',
       contact: 'Contact',
     },
     switchLanguage: 'التبديل إلى العربية',

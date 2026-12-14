@@ -13,12 +13,16 @@ const pages = [
   '/activities',
   '/activities/policy-brief',
   '/activities/adaptlab-youth',
+  '/news',
+  '/news/policy-brief-published',
   '/contact',
   '/en',
   '/en/about',
   '/en/activities',
   '/en/activities/policy-brief',
   '/en/activities/adaptlab-youth',
+  '/en/news',
+  '/en/news/aqaba-dialogue-sessions',
   '/en/contact',
 ]
 

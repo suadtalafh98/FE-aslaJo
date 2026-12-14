@@ -47,12 +47,14 @@ async function readSiteUrlFromEnvFile() {
  * HTML therefore preloads its own chunk and that chunk's static imports.
  *
  * Page modules follow the naming convention src/pages/<last path segment>-page.tsx
- * ('/' → home-page). A page missing from the manifest fails the build.
+ * ('/' → home-page). Every /news/<slug> article shares news-article-page. A page missing
+ * from the manifest fails the build.
  */
 const manifestFile = join(distDir, '.vite', 'manifest.json')
 const manifest = JSON.parse(await readFile(manifestFile, 'utf8'))
 
 function pageModule(neutralPath) {
+  if (neutralPath.startsWith('/news/')) return 'src/pages/news-article-page.tsx'
   const name = neutralPath === '/' ? 'home' : neutralPath.split('/').pop()
   return name === '404' ? 'src/pages/not-found-page.tsx' : `src/pages/${name}-page.tsx`
 }
