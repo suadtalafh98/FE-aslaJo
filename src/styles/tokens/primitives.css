@@ -23,6 +23,12 @@
   --color-olive-500: oklch(0.53 0.06 133);
   --color-olive-600: oklch(0.47 0.05 138);
 
+  /* Lime — fresh growth; highlight fills only */
+  --color-lime-200: oklch(0.91 0.12 118);
+
+  /* Clay — warm earth; small labels and icons */
+  --color-clay-600: oklch(0.52 0.13 45);
+
   /* Forest — trunk and deep shade */
   --color-forest-700: oklch(0.39 0.045 148);
   --color-forest-800: oklch(0.32 0.03 150);

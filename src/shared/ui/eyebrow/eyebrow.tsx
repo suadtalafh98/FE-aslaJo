@@ -9,6 +9,8 @@ const eyebrowVariants = cva('flex items-center gap-3 text-eyebrow uppercase', {
       default: 'text-muted-foreground',
       inverse: 'text-inverse-muted-foreground',
       accent: 'text-deep-accent',
+      spark: 'text-spark',
+      highlight: 'text-highlight',
     },
   },
   defaultVariants: { tone: 'default' },

@@ -13,41 +13,34 @@ type LogoKey = keyof typeof partnerLogos
 export function PartnerLogos({ className }: { className?: string }) {
   const t = useCopy(projectContent).partners
 
-  const groups: { label: string; logos: LogoKey[] }[] = [
-    { label: t.implementer, logos: ['asla'] },
-    { label: t.supporters, logos: ['annaLindh', 'eu'] },
+  const items: { key: LogoKey; role: string }[] = [
+    { key: 'asla', role: t.implementer },
+    { key: 'annaLindh', role: t.supporters },
+    { key: 'eu', role: t.supporters },
   ]
 
   return (
-    <div className={cn('grid gap-10 sm:grid-cols-[auto_1fr] sm:gap-16', className)}>
-      {groups.map((group) => (
-        <figure key={group.label} className="grid content-start gap-4">
-          <figcaption className="text-label font-bold text-muted-foreground">
-            {group.label}
-          </figcaption>
-          <ul className="flex flex-wrap gap-4">
-            {group.logos.map((key) => {
-              const logo = partnerLogos[key]
-              return (
-                <li
-                  key={key}
-                  className="flex h-28 items-center justify-center rounded-2xl border border-border bg-surface px-6"
-                >
-                  <img
-                    src={logo.src}
-                    width={logo.width}
-                    height={logo.height}
-                    alt={t.logos[key]}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-20 w-auto object-contain"
-                  />
-                </li>
-              )
-            })}
-          </ul>
-        </figure>
-      ))}
-    </div>
+    <ul className={cn('grid gap-4 sm:grid-cols-3', className)}>
+      {items.map(({ key, role }) => {
+        const logo = partnerLogos[key]
+        return (
+          <li
+            key={key}
+            className="grid justify-items-center gap-4 rounded-3xl border border-border bg-surface p-6 text-center"
+          >
+            <img
+              src={logo.src}
+              width={logo.width}
+              height={logo.height}
+              alt={t.logos[key]}
+              loading="lazy"
+              decoding="async"
+              className="h-20 w-auto object-contain"
+            />
+            <span className="text-caption text-muted-foreground">{role}</span>
+          </li>
+        )
+      })}
+    </ul>
   )
 }

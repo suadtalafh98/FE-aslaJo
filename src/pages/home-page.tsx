@@ -15,24 +15,24 @@ import {
   LeafOutline,
   OrnamentalNumber,
   ResponsiveImage,
+  Slider,
+  type SliderLabels,
   Text,
   TreeRings,
 } from '@/shared/ui'
 
 import { PolicyBriefBanner } from './components/policy-brief-banner'
 import { SectionIntro } from './components/section-intro'
-import { VisionMission } from './components/vision-mission'
 
 interface HomeCopy {
   meta: { title: string; description: string }
   hero: {
-    motto: string
+    /** Page heading, kept for screen readers and SEO; the hero itself is photos only. */
     titleLines: string[]
-    lead: string
-    primary: string
-    secondary: string
+    /** One per hero photo, in order. */
+    imageAlts: string[]
+    slider: SliderLabels
     scroll: string
-    imageAlt: string
   }
   roots: { eyebrow: string; title: string; body: string; cta: string; imageAlt: string }
   branches: {
@@ -49,7 +49,6 @@ interface HomeCopy {
     motto: string
     imageAlt: string
   }
-  closing: { title: string; cta: string; imageAlt: string }
 }
 
 const content = {
@@ -60,13 +59,20 @@ const content = {
         'في أرض السنديان، نؤمن أن حماية البيئة تبدأ بالوعي، وتنمو بالمعرفة، وتتحقق بالعمل المشترك.',
     },
     hero: {
-      motto: 'متجذّرون في الطبيعة، ننمو من أجل المستقبل.',
       titleLines: ['الأرض أمانة...', 'وحمايتها مسؤوليتنا.'],
-      lead: 'في أرض السنديان، نؤمن أن حماية البيئة تبدأ بالوعي، وتنمو بالمعرفة، وتتحقق بالعمل المشترك.',
-      primary: 'اكتشف عالم أرض السنديان',
-      secondary: 'تعرّف على أنشطتنا',
+      imageAlts: [
+        'جلسة حوارية مجتمعية نظمتها أرض السنديان في العقبة',
+        'لقاء مع أبناء المجتمع المحلي في وادي الأردن الأوسط',
+        'جلسة نقاش جماعية في وادي الأردن الشمالي',
+        'مشاركون في جلسة حوارية في العقبة',
+      ],
+      slider: {
+        region: 'صور من أنشطة أرض السنديان',
+        previous: 'الصورة السابقة',
+        next: 'الصورة التالية',
+        goTo: (i, n) => `الصورة ${i} من ${n}`,
+      },
       scroll: 'مرّر للأسفل',
-      imageAlt: 'جلسة حوارية مجتمعية نظمتها أرض السنديان في العقبة',
     },
     roots: {
       eyebrow: 'الجذور',
@@ -108,11 +114,6 @@ const content = {
       motto: 'متجذّرون في الطبيعة، ننمو من أجل المستقبل.',
       imageAlt: 'أبناء المجتمع المحلي يشاركون في جلسة حوارية في العقبة',
     },
-    closing: {
-      title: 'لنحافظ على الطبيعة... من أجل الغد.',
-      cta: 'تواصل معنا',
-      imageAlt: 'ميسّرة تتحدث إلى المشاركين أمام لافتة أرض السنديان في العقبة',
-    },
   },
   en: {
     meta: {
@@ -121,13 +122,20 @@ const content = {
         'At Ard Al-Sindyan, we believe environmental protection begins with awareness, grows through knowledge, and becomes reality through collective action.',
     },
     hero: {
-      motto: 'Rooted in Nature. Growing for Tomorrow.',
       titleLines: ['The Earth Is Our Responsibility.', 'Protecting It Is Our Mission.'],
-      lead: 'At Ard Al-Sindyan, we believe environmental protection begins with awareness, grows through knowledge, and becomes reality through collective action.',
-      primary: 'Explore Ard Al-Sindyan',
-      secondary: 'Discover Our Activities',
+      imageAlts: [
+        'A community dialogue session run by Ard Al-Sindyan in Aqaba',
+        'A meeting with local residents in the Central Jordan Valley',
+        'A group discussion in the Northern Jordan Valley',
+        'Participants in a dialogue session in Aqaba',
+      ],
+      slider: {
+        region: 'Photos from Ard Al-Sindyan activities',
+        previous: 'Previous photo',
+        next: 'Next photo',
+        goTo: (i, n) => `Photo ${i} of ${n}`,
+      },
       scroll: 'Scroll',
-      imageAlt: 'A community dialogue session run by Ard Al-Sindyan in Aqaba',
     },
     roots: {
       eyebrow: 'Roots',
@@ -173,23 +181,21 @@ const content = {
       motto: 'Rooted in Nature. Growing for Tomorrow.',
       imageAlt: 'Local residents taking part in a dialogue session in Aqaba',
     },
-    closing: {
-      title: "Let's Protect Nature. For Tomorrow.",
-      cta: 'Get in Touch',
-      imageAlt:
-        'A facilitator addressing participants in front of the Ard Al-Sindyan banner in Aqaba',
-    },
   },
 } satisfies Localized<HomeCopy>
 
 /** Home page photography, chosen from the field-session photos. */
 const photos = {
-  hero: fieldPhoto('aqaba', 1),
+  hero: [
+    fieldPhoto('aqaba', 1),
+    fieldPhoto('central-jordan-valley', 2),
+    fieldPhoto('northern-jordan-valley', 1),
+    fieldPhoto('aqaba', 5),
+  ],
   roots: fieldPhoto('central-jordan-valley', 1),
   branchWide: fieldPhoto('northern-jordan-valley', 3),
   branchSmall: fieldPhoto('aqaba', 7),
   fruits: fieldPhoto('aqaba', 12),
-  closing: fieldPhoto('aqaba', 3),
 }
 
 const arrow = <ArrowLeft aria-hidden data-directional />
@@ -249,59 +255,30 @@ export function HomePage() {
       />
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section
-        aria-labelledby="hero-title"
-        className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-deep text-inverse-foreground"
-      >
-        <ResponsiveImage
-          picture={photos.hero}
-          alt={t.hero.imageAlt}
-          sizes="100vw"
-          priority
-          pictureClassName="absolute inset-0 -z-20"
+      <h1 className="sr-only">{t.hero.titleLines.join(' ')}</h1>
+      <div className="relative">
+        <Slider
+          labels={t.hero.slider}
+          className="h-[calc(100svh-4.5rem)] min-h-96 bg-deep"
+          slides={photos.hero.map((picture, index) => (
+            <ResponsiveImage
+              key={index}
+              picture={picture}
+              alt={t.hero.imageAlts[index] ?? ''}
+              sizes="100vw"
+              priority={index === 0}
+              pictureClassName="block size-full"
+            />
+          ))}
         />
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-linear-to-t from-deep/90 via-deep/45 to-deep/20"
-        />
-        <LeafOutline className="absolute start-[8%] top-[18%] -z-10 hidden h-28 text-inverse-foreground/40 lg:block" />
-
-        <Container className="grid gap-8 pt-24 pb-28 lg:pb-32">
-          <p className="text-label text-inverse-muted-foreground">{t.hero.motto}</p>
-          <h1 id="hero-title" className="max-w-5xl text-display">
-            {t.hero.titleLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </h1>
-          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <p className="max-w-xl text-lead text-inverse-muted-foreground">{t.hero.lead}</p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild variant="light" size="lg">
-                <Link to={to('/about')}>
-                  {t.hero.primary}
-                  {arrow}
-                </Link>
-              </Button>
-              <Button asChild variant="outline-light" size="lg">
-                <Link to={to('/activities')}>
-                  {t.hero.secondary}
-                  {arrow}
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </Container>
-
         <a
           href="#roots"
-          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-caption text-inverse-muted-foreground sm:flex"
+          className="absolute end-6 bottom-6 z-10 hidden flex-col items-center gap-1 rounded-full bg-deep/60 px-4 py-2 text-caption text-inverse-foreground sm:flex lg:end-8"
         >
           {t.hero.scroll}
           <ChevronDown aria-hidden className="size-4 motion-safe:animate-bounce" />
         </a>
-      </section>
+      </div>
 
       <PolicyBriefBanner />
 
@@ -331,8 +308,6 @@ export function HomePage() {
           </div>
         </Container>
       </section>
-
-      <VisionMission />
 
       {/* ── Branches ─────────────────────────────────────────────────────── */}
       <section aria-labelledby="branches-title" className="py-24 lg:py-36">
@@ -445,31 +420,6 @@ export function HomePage() {
               {t.fruits.motto}
             </figcaption>
           </figure>
-        </Container>
-      </section>
-
-      {/* ── Closing ──────────────────────────────────────────────────────── */}
-      <section
-        aria-labelledby="closing-title"
-        className="relative isolate overflow-hidden bg-deep text-inverse-foreground"
-      >
-        <ResponsiveImage
-          picture={photos.closing}
-          alt={t.closing.imageAlt}
-          sizes="100vw"
-          pictureClassName="absolute inset-0 -z-20"
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-deep/55" />
-        <Container className="grid justify-items-start gap-10 py-32 lg:py-44">
-          <h2 id="closing-title" className="max-w-4xl text-display reveal">
-            {t.closing.title}
-          </h2>
-          <Button asChild variant="light" size="lg">
-            <Link to={to('/contact')}>
-              {t.closing.cta}
-              {arrow}
-            </Link>
-          </Button>
         </Container>
       </section>
     </>

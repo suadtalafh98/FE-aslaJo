@@ -34,6 +34,13 @@
   --accent: var(--color-sage-300);
   --accent-foreground: var(--color-forest-900);
 
+  /* Fresh-lime fill for call-outs and active highlights; always with its foreground. */
+  --highlight: var(--color-lime-200);
+  --highlight-foreground: var(--color-forest-900);
+
+  /* Warm clay for eyebrows, ordinal numbers and small icons on light backgrounds. */
+  --spark: var(--color-clay-600);
+
   /* Dark green sections (vision & mission, call-out cards) */
   --inverse: var(--color-forest-700);
   --inverse-foreground: var(--color-ivory-50);
@@ -94,6 +101,9 @@
   --color-deep-foreground: var(--deep-foreground);
   --color-deep-muted-foreground: var(--deep-muted-foreground);
   --color-deep-accent: var(--deep-accent);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-spark: var(--spark);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
   --color-danger-foreground: var(--danger-foreground);

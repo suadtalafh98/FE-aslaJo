@@ -96,6 +96,13 @@ const pairs = [
   ['deep-muted-foreground', 'deep', TEXT],
   ['deep-accent', 'deep', TEXT], // eyebrows, value names
   ['foreground', 'inverse-foreground', TEXT], // light button on photos
+  // Highlight (lime) and spark (clay)
+  ['highlight-foreground', 'highlight', TEXT],
+  ['primary', 'highlight', TEXT], // dark button on lime call-outs
+  ['highlight', 'inverse', TEXT], // lime eyebrows on dark green
+  ['spark', 'background', TEXT],
+  ['spark', 'surface', TEXT],
+  ['spark', 'muted', TEXT],
   ...['danger', 'success', 'warning', 'info'].flatMap((tone) => [
     [`${tone}-foreground`, tone, TEXT],
     [tone, `${tone}-subtle`, TEXT],
