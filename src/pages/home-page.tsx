@@ -2,7 +2,7 @@ import { ArrowLeft, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { FieldGallery, fieldPhoto } from '@/features/activities'
-import { images, socialImage } from '@/shared/assets'
+import { images, socialImage, type Picture } from '@/shared/assets'
 import { env } from '@/shared/config/env'
 import { site } from '@/shared/config/site'
 import { useCopy, useLocale, type Localized } from '@/shared/i18n'
@@ -99,8 +99,8 @@ const content = {
           body: 'إشراك الشباب والفئات الأكثر هشاشة في صنع القرار، وتقييم السياسات.',
         },
         {
-          title: 'التنوع الحيوي',
-          body: 'تشجيع استكشاف الطبيعة والتعرف على التنوع الحيوي وأهمية المحافظة عليه.',
+          title: 'التمكين الشبابي والمجتمعي',
+          body: 'دعم الأنشطة والمبادرات التي تجمع بين المسؤولية البيئية والمشاركة المجتمعية ودعم الحلول المحلية.',
         },
       ],
     },
@@ -162,8 +162,8 @@ const content = {
           body: 'Involving young people and the most vulnerable groups in decision-making and policy evaluation.',
         },
         {
-          title: 'Biodiversity',
-          body: 'Encouraging nature exploration and understanding biodiversity and why it must be preserved.',
+          title: 'Youth and Community Empowerment',
+          body: 'Supporting activities and initiatives that combine environmental responsibility with community participation and support local solutions.',
         },
       ],
     },
@@ -202,7 +202,17 @@ const photos = {
 const arrow = <ArrowLeft aria-hidden data-directional />
 
 /** Visual treatment of the four "branches" cards, in order. */
-const branchStyles = [
+interface BranchStyle {
+  card: string
+  number: string
+  body: string
+  image?: Picture
+  /** With `sizes`, turns `image` into a full-card background under this tint. */
+  overlay?: string
+  sizes?: string
+}
+
+const branchStyles: BranchStyle[] = [
   {
     card: 'bg-deep text-deep-foreground lg:col-span-7',
     number: 'text-accent',
@@ -351,7 +361,8 @@ export function HomePage() {
             {t.branches.items.map((item, index) => {
               const style = branchStyles[index]
               if (!style) return null
-              const backgroundPhoto = 'overlay' in style ? style : null
+              const { image, overlay, sizes } = style
+              const backgroundPhoto = image && overlay && sizes ? { image, overlay, sizes } : null
               return (
                 <li
                   key={item.title}
