@@ -3,20 +3,16 @@ import {
   ArrowLeft,
   ArrowRight,
   CircleCheck,
+  ExternalLink,
   ClipboardList,
-  Ear,
   FileText,
   Handshake,
   Layers,
   Lightbulb,
-  Link2,
   MapPin,
   Microscope,
   Quote,
-  SearchCheck,
   Sprout,
-  Thermometer,
-  TriangleAlert,
   UsersRound,
   type LucideIcon,
 } from 'lucide-react'
@@ -30,6 +26,8 @@ import {
   projectSocialImage,
 } from '@/features/adaptlab'
 import { briefStats } from '@/features/policy-brief'
+import platformQr from '@/shared/assets/adaptlab-platform-qr.jpg'
+import { images, type Picture } from '@/shared/assets'
 import { env } from '@/shared/config/env'
 import { site } from '@/shared/config/site'
 import { useCopy, useLocale, type Localized } from '@/shared/i18n'
@@ -52,11 +50,6 @@ import {
 
 const path = '/activities/adaptlab-youth'
 
-interface Card {
-  title: string
-  body: string
-}
-
 interface PageCopy {
   meta: { title: string; description: string }
   back: string
@@ -69,16 +62,9 @@ interface PageCopy {
     chip: string
     note: string
     continue: string
+    imageAlt: string
   }
-  why: { eyebrow: string; title: string; aside: string }
-  about: {
-    eyebrow: string
-    title: string
-    lead: string
-    quote: string
-    cards: Card[]
-    link: string
-  }
+  why: { title: string; body: string }
   objectives: { eyebrow: string; subtitle: string; caption: string }
   methodology: { eyebrow: string; title: string; aside: string; promise: string }
   phases: {
@@ -91,6 +77,10 @@ interface PageCopy {
     outputsLabel: string
     /** What each phase produced, in order. */
     outputs: string[]
+    /** Alt text of the phase photos, in phase order (see `phasePhotos`). */
+    photoAlts: string[]
+    platformCta: string
+    platformQrAlt: string
     previous: string
     next: string
   }
@@ -130,23 +120,12 @@ const content = {
       chip: 'معرفة مبنية على الميدان',
       note: 'لا تبدأ الحلول المناخية من الصفر',
       continue: 'تابع القصة',
+      imageAlt:
+        'شاشة عرض الحفل الختامي لمشروع AdaptLab Youth مع شعارات مؤسسة آنا ليند وأرض السنديان والاتحاد الأوروبي',
     },
     why: {
-      eyebrow: 'نقطة البداية',
-      title: 'لماذا هذا المشروع؟',
-      aside: 'لأن الاستجابة للمناخ لا تكتمل دون الإصغاء إلى من يعيشون تحوّلاته كل يوم.',
-    },
-    about: {
-      eyebrow: 'عن المشروع',
-      title: 'معرفة محلية. أثر يتجاوز المكان.',
-      lead: 'يعمل AdaptLab Youth عند نقطة التقاء الشباب والمزارعين والمعرفة العلمية والسياسات العامة: نبحث بعمق في ما يحدث على الأرض، ونبني الجسور التي تجعل هذه المعرفة مؤثرة في القرار.',
-      quote: 'لا تبدأ الحلول المناخية من الصفر، بل من معرفة المجتمعات بأرضها.',
-      cards: [
-        { title: 'معرفة مبنية على الميدان', body: 'نستمع أولاً، ثم نحلّل ونوثّق.' },
-        { title: 'مشاركة شبابية هادفة', body: 'الشباب باحثون وشركاء في صناعة الأثر.' },
-        { title: 'سياسات مبنية على الأدلة', body: 'من نتائج قابلة للفهم إلى حوار قابل للتنفيذ.' },
-      ],
-      link: 'تعرّف على أرض السنديان',
+      title: 'نبذة عن المشروع',
+      body: 'مشروع AdaptLab Youth – الشباب في العمل المناخي هو مبادرة تنفذها جمعية السنديان للتنمية البيئية (ASLA)، وتهدف إلى تعزيز دور الشباب والمجتمعات المحلية في رصد تحديات التكيف مع التغير المناخي في القطاع الزراعي في الأردن. يعمل المشروع على توثيق المخاطر والتحديات المناخية التي تواجه المزارعين، ودراسة ممارسات التكيف المتبعة وآثارها، ورصد حالات سوء التكيف المحتملة، بهدف تحديد فجوات التكيف والاحتياجات المحلية. كما يسعى إلى تحويل التجارب الميدانية إلى أدلة ومعرفة تدعم تطوير السياسات المناخية، وتساعد المؤسسات والمنظمات التنموية والإنسانية على تصميم تدخلات ومقترحات تمويل تستجيب لاحتياجات المجتمعات الأكثر تأثراً بالتغير المناخي.',
     },
     objectives: {
       eyebrow: 'ما الذي نسعى إليه؟',
@@ -173,6 +152,16 @@ const content = {
         'الحوار والأثر',
       ],
       outputsLabel: 'مخرجات المرحلة',
+      platformCta: 'الانتقال إلى المنصة',
+      platformQrAlt: 'رمز QR للانتقال إلى منصة توثيق الأضرار المناخية',
+      photoAlts: [
+        'مدرّبة من أرض السنديان تشرح طبقات الغلاف الجوي للمشاركين خلال تدريب مشروع AdaptLab Youth',
+        'مدرّبة من أرض السنديان تعرض مفهوم البحث التشاركي خلال جلسة تصميم أدوات البحث',
+        'أحد أعضاء فريق المشروع يجري مقابلة ميدانية مع مزارع من المجتمع المحلي',
+        'مشاركات من فريق المشروع يتابعن جلسة عمل لتحليل البيانات وإعداد موجز السياسات',
+        '',
+        'عضوة من فريق أرض السنديان تعرض نتائج المشروع أمام المزارعين وأصحاب القرار خلال جلسة الحوار السياساتي',
+      ],
       outputs: [
         'فريق بحث شبابي مؤهل وأدوار عمل واضحة.',
         'استبيانات وأدوات جمع بيانات جاهزة للعمل الميداني.',
@@ -218,34 +207,12 @@ const content = {
       chip: 'Knowledge built in the field',
       note: 'Climate solutions don’t start from zero',
       continue: 'Continue the story',
+      imageAlt:
+        'The AdaptLab Youth closing ceremony screen, showing the Anna Lindh Foundation, Ard Al-Sindyan and European Union logos',
     },
     why: {
-      eyebrow: 'Where it began',
-      title: 'Why this project?',
-      aside:
-        'Because a climate response is never complete without listening to the people who live its changes every day.',
-    },
-    about: {
-      eyebrow: 'About the project',
-      title: 'Local knowledge. Impact beyond the place.',
-      lead: 'AdaptLab Youth works where young people, farmers, scientific knowledge and public policy meet: we look closely at what happens on the ground, and build the bridges that let this knowledge shape decisions.',
-      quote:
-        'Climate solutions don’t start from zero: they start from communities’ knowledge of their land.',
-      cards: [
-        {
-          title: 'Knowledge built in the field',
-          body: 'We listen first, then analyse and document.',
-        },
-        {
-          title: 'Meaningful youth participation',
-          body: 'Young people as researchers and partners in impact.',
-        },
-        {
-          title: 'Evidence-based policy',
-          body: 'From understandable findings to actionable dialogue.',
-        },
-      ],
-      link: 'About Ard Al-Sindyan',
+      title: 'Project Overview',
+      body: 'AdaptLab Youth – Youth in Climate Action is an initiative implemented by Ard Al-Sindyan Association for Environmental Development (ASLA). It aims to strengthen the role of young people and local communities in monitoring the challenges of adapting to climate change in Jordan’s agricultural sector. The project documents the climate risks and challenges farmers face, studies the adaptation practices in use and their effects, and tracks possible cases of maladaptation, in order to identify adaptation gaps and local needs. It also seeks to turn field experience into evidence and knowledge that support the development of climate policy, and help development and humanitarian institutions and organisations design interventions and funding proposals that respond to the needs of the communities most affected by climate change.',
     },
     objectives: {
       eyebrow: 'What we set out to do',
@@ -274,6 +241,16 @@ const content = {
         'Dialogue & impact',
       ],
       outputsLabel: 'Phase outputs',
+      platformCta: 'Open the platform',
+      platformQrAlt: 'QR code linking to the climate-damage reporting platform',
+      photoAlts: [
+        'An Ard Al-Sindyan trainer explaining the layers of the atmosphere to participants during an AdaptLab Youth training',
+        'An Ard Al-Sindyan trainer presenting participatory research during the research-tools design session',
+        'A member of the project team interviewing a local farmer during a field visit',
+        'Project team members following a working session on data analysis and the policy brief',
+        '',
+        'An Ard Al-Sindyan team member presenting the project findings to farmers and decision-makers during the policy dialogue session',
+      ],
       outputs: [
         'A qualified youth research team with clear roles.',
         'Farmer surveys and data-collection tools ready for the field.',
@@ -316,9 +293,20 @@ const facts = [
 /** The figures count up one after another, in reading order. */
 const STAT_STAGGER_MS = 150
 
+/** Photo shown beside the explanation of a phase, by phase index; the platform phase (4) shows a QR code instead. */
+const phasePhotos: Partial<Record<number, Picture>> = {
+  0: images.adaptlabTraining,
+  1: images.adaptlabResearchTools,
+  2: images.adaptlabField,
+  3: images.adaptlabAnalysis,
+  5: images.adaptlabDialogue,
+}
+
+/** The digital-platform phase shows the platform's QR code and a link in place of a photo. */
+const platformPhase = 4
+const platformUrl = 'https://ee.kobotoolbox.org/x/5B2MjDrp'
+
 /** One icon per item, in the order of the project copy. */
-const whyIcons: LucideIcon[] = [Thermometer, SearchCheck, TriangleAlert, Link2]
-const aboutIcons: LucideIcon[] = [Ear, UsersRound, FileText]
 const methodIcons: LucideIcon[] = [Layers, ClipboardList, MapPin, Handshake, Microscope]
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -393,7 +381,7 @@ export function AdaptLabYouthPage() {
             </Text>
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <a href="#about">
+                <a href="#why">
                   {t.hero.explore}
                   {forward}
                 </a>
@@ -420,13 +408,13 @@ export function AdaptLabYouthPage() {
             </div>
           </div>
 
-          <figure className="relative mx-auto w-full max-w-md">
+          <figure className="relative mx-auto w-full max-w-xl">
             <ResponsiveImage
-              picture={projectPhotos.hero}
-              alt={p.photoAlt.hero}
-              sizes="(min-width: 1024px) 28rem, 90vw"
+              picture={images.adaptlabClosing}
+              alt={t.hero.imageAlt}
+              sizes="(min-width: 1024px) 36rem, 90vw"
               priority
-              pictureClassName="block aspect-[4/5] overflow-hidden rounded-t-[12rem] rounded-b-3xl shadow-lg"
+              pictureClassName="block aspect-[4/3] overflow-hidden rounded-3xl shadow-lg"
             />
             <span className="absolute -start-4 top-8 flex size-28 flex-col items-center justify-center gap-1 rounded-full bg-highlight p-3 text-center text-caption font-bold text-highlight-foreground shadow-md sm:-start-10">
               <Sprout aria-hidden className="size-5" strokeWidth={1.75} />
@@ -454,94 +442,13 @@ export function AdaptLabYouthPage() {
 
       {/* ── Why ─────────────────────────────────────────────────────────── */}
       <section id="why" aria-labelledby="why-title" className="bg-surface py-24 lg:py-32">
-        <Container className="grid gap-10">
-          <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto] lg:gap-16">
-            <div className="grid gap-5">
-              <Eyebrow tone="spark">{t.why.eyebrow}</Eyebrow>
-              <Text id="why-title" variant="heading" tone="emphasis" as="h2" className="max-w-md">
-                {t.why.title}
-              </Text>
-            </div>
-            <p className="max-w-sm text-muted-foreground">{t.why.aside}</p>
-          </div>
-
-          <blockquote className="flex items-start gap-5 rounded-3xl bg-inverse p-8 text-inverse-foreground sm:p-10 lg:p-12">
-            <IconBadge icon={Quote} className="size-12 bg-highlight text-highlight-foreground" />
-            <p className="max-w-4xl text-title leading-relaxed font-bold">{p.why.conclusion}</p>
-          </blockquote>
-
-          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {p.why.items.map((item, index) => {
-              const Icon = whyIcons[index] ?? Sprout
-              return (
-                <li
-                  key={item.title}
-                  className="grid content-start gap-4 rounded-3xl border border-border bg-muted p-6"
-                >
-                  <div className="flex items-center justify-between">
-                    <IconBadge icon={Icon} className="bg-surface text-primary" />
-                    <OrnamentalNumber
-                      value={index + 1}
-                      className="text-label font-bold text-spark tabular-nums"
-                    />
-                  </div>
-                  <h3 className="text-body font-bold">{item.title}</h3>
-                  <p className="text-caption text-muted-foreground">{item.body}</p>
-                </li>
-              )
-            })}
-          </ol>
-        </Container>
-      </section>
-
-      {/* ── About ───────────────────────────────────────────────────────── */}
-      <section id="about" aria-labelledby="about-title" className="py-24 lg:py-32">
-        <Container className="grid gap-14">
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
-            <div className="grid content-start gap-5">
-              <Eyebrow tone="spark">{t.about.eyebrow}</Eyebrow>
-              <Text id="about-title" variant="heading" tone="emphasis" as="h2">
-                {t.about.title}
-              </Text>
-            </div>
-            <div className="grid content-start justify-items-start gap-4 text-muted-foreground">
-              <p>{t.about.lead}</p>
-              <p>{p.implementer.body}</p>
-              <Button asChild variant="link">
-                <Link to={to('/about')}>
-                  {t.about.link}
-                  {forward}
-                </Link>
-              </Button>
-            </div>
-          </div>
-
-          <div className="grid overflow-hidden rounded-3xl border border-border lg:grid-cols-[1.2fr_repeat(3,1fr)]">
-            <blockquote className="relative isolate grid content-between gap-10 overflow-hidden bg-inverse p-8 text-inverse-foreground lg:p-10">
-              <TreeRings className="absolute -end-20 -bottom-20 -z-10 size-64 text-inverse-foreground/10" />
-              <Sprout aria-hidden className="size-7 text-highlight" strokeWidth={1.75} />
-              <p className="text-title leading-relaxed font-bold">{t.about.quote}</p>
-            </blockquote>
-            {t.about.cards.map((card, index) => {
-              const Icon = aboutIcons[index] ?? Sprout
-              return (
-                <div
-                  key={card.title}
-                  className="grid content-start gap-4 border-t border-border bg-secondary/40 p-8 lg:border-s lg:border-t-0"
-                >
-                  <div className="flex items-center justify-between">
-                    <Icon aria-hidden className="size-5 text-primary" strokeWidth={1.75} />
-                    <OrnamentalNumber
-                      value={index + 1}
-                      className="text-label font-bold text-spark tabular-nums"
-                    />
-                  </div>
-                  <h3 className="text-body font-bold">{card.title}</h3>
-                  <p className="text-caption text-muted-foreground">{card.body}</p>
-                </div>
-              )
-            })}
-          </div>
+        <Container className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-20">
+          <Text id="why-title" variant="heading" tone="emphasis" as="h2">
+            {t.why.title}
+          </Text>
+          <Text variant="lead" className="max-w-3xl leading-relaxed">
+            {t.why.body}
+          </Text>
         </Container>
       </section>
 
@@ -679,75 +586,110 @@ export function AdaptLabYouthPage() {
               ))}
             </TabsList>
 
-            {p.phases.items.map((item, index) => (
-              <TabsContent
-                key={item.title}
-                value={String(index)}
-                className="grid overflow-hidden rounded-3xl border border-border bg-surface lg:grid-cols-[1fr_2fr]"
-              >
-                <div className="relative isolate grid content-between gap-10 overflow-hidden bg-highlight p-8 text-highlight-foreground lg:p-10">
-                  <Lightbulb
-                    aria-hidden
-                    strokeWidth={1}
-                    className="absolute -end-6 bottom-6 -z-10 size-40 opacity-15"
-                  />
-                  <p className="text-caption font-bold">
-                    {t.phases.phase} {pad(index + 1)}
-                  </p>
-                  <div className="grid gap-2">
-                    <OrnamentalNumber
-                      value={index + 1}
-                      className="text-display leading-none font-bold tabular-nums"
-                    />
-                    <p className="text-label font-bold">{t.phases.labels[index]}</p>
-                  </div>
-                </div>
-
-                <div className="grid content-start gap-6 p-8 lg:p-10">
-                  <h3 className="text-title font-bold">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.body}</p>
-                  <div className="flex items-start gap-4 rounded-2xl bg-muted p-5">
-                    <CircleCheck
+            {p.phases.items.map((item, index) => {
+              const photo = phasePhotos[index]
+              const isPlatform = index === platformPhase
+              return (
+                <TabsContent
+                  key={item.title}
+                  value={String(index)}
+                  className={cn(
+                    'grid overflow-hidden rounded-3xl border border-border bg-surface',
+                    photo || isPlatform
+                      ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1.3fr)]'
+                      : 'lg:grid-cols-[1fr_2fr]',
+                  )}
+                >
+                  <div className="relative isolate grid content-between gap-10 overflow-hidden bg-highlight p-8 text-highlight-foreground lg:p-10">
+                    <Lightbulb
                       aria-hidden
-                      className="size-6 shrink-0 text-primary"
-                      strokeWidth={1.75}
+                      strokeWidth={1}
+                      className="absolute -end-6 bottom-6 -z-10 size-40 opacity-15"
                     />
-                    <div className="grid gap-1">
-                      <p className="text-caption font-bold text-spark">{t.phases.outputsLabel}</p>
-                      <p className="font-bold">{t.phases.outputs[index]}</p>
+                    <p className="text-caption font-bold">
+                      {t.phases.phase} {pad(index + 1)}
+                    </p>
+                    <div className="grid gap-2">
+                      <OrnamentalNumber
+                        value={index + 1}
+                        className="text-display leading-none font-bold tabular-nums"
+                      />
+                      <p className="text-label font-bold">{t.phases.labels[index]}</p>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      disabled={phase === 0}
-                      onClick={() => setPhase(phase - 1)}
-                    >
-                      {back}
-                      {t.phases.previous}
-                    </Button>
-                    <span
-                      aria-hidden
-                      dir="ltr"
-                      className="text-caption text-muted-foreground tabular-nums"
-                    >
-                      {pad(phase + 1)} / {pad(phaseCount)}
-                    </span>
-                    <Button
-                      type="button"
-                      size="sm"
-                      disabled={phase === phaseCount - 1}
-                      onClick={() => setPhase(phase + 1)}
-                    >
-                      {t.phases.next}
-                      {forward}
-                    </Button>
+
+                  <div className="grid content-start gap-6 p-8 lg:p-10">
+                    <h3 className="text-title font-bold">{item.title}</h3>
+                    <p className="text-muted-foreground">{item.body}</p>
+                    <div className="flex items-start gap-4 rounded-2xl bg-muted p-5">
+                      <CircleCheck
+                        aria-hidden
+                        className="size-6 shrink-0 text-primary"
+                        strokeWidth={1.75}
+                      />
+                      <div className="grid gap-1">
+                        <p className="text-caption font-bold text-spark">{t.phases.outputsLabel}</p>
+                        <p className="font-bold">{t.phases.outputs[index]}</p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        disabled={phase === 0}
+                        onClick={() => setPhase(phase - 1)}
+                      >
+                        {back}
+                        {t.phases.previous}
+                      </Button>
+                      <span
+                        aria-hidden
+                        dir="ltr"
+                        className="text-caption text-muted-foreground tabular-nums"
+                      >
+                        {pad(phase + 1)} / {pad(phaseCount)}
+                      </span>
+                      <Button
+                        type="button"
+                        size="sm"
+                        disabled={phase === phaseCount - 1}
+                        onClick={() => setPhase(phase + 1)}
+                      >
+                        {t.phases.next}
+                        {forward}
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              </TabsContent>
-            ))}
+                  {photo && (
+                    <ResponsiveImage
+                      picture={photo}
+                      alt={t.phases.photoAlts[index] ?? ''}
+                      sizes="(min-width: 1024px) 26vw, 100vw"
+                      pictureClassName="block aspect-[4/3] lg:aspect-auto lg:h-full"
+                    />
+                  )}
+                  {isPlatform && (
+                    <div className="grid content-center justify-items-center gap-5 border-t border-border bg-muted p-8 lg:border-s lg:border-t-0 lg:p-10">
+                      <img
+                        src={platformQr}
+                        alt={t.phases.platformQrAlt}
+                        width={740}
+                        height={740}
+                        loading="lazy"
+                        className="size-44 rounded-2xl bg-white p-2 shadow-sm"
+                      />
+                      <Button asChild size="lg">
+                        <a href={platformUrl} target="_blank" rel="noopener noreferrer">
+                          {t.phases.platformCta}
+                          <ExternalLink aria-hidden />
+                        </a>
+                      </Button>
+                    </div>
+                  )}
+                </TabsContent>
+              )
+            })}
           </Tabs>
         </Container>
       </section>

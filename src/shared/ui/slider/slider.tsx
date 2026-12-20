@@ -24,16 +24,24 @@ export interface SliderProps {
   showArrows?: boolean
   /** Show the slide dots. */
   showDots?: boolean
+  /** Pause autoplay while the pointer is over the slider. */
+  pauseOnHover?: boolean
   className?: string
 }
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+/** True when focus arrived by keyboard, not by a mouse click on a control. */
+const isKeyboardFocus = (target: EventTarget) => {
+  try {
+    return target instanceof Element && target.matches(':focus-visible')
+  } catch {
+    return true
+  }
+}
 
 /**
- * Cross-fading slider. Autoplay pauses while hovered or focused and never runs
- * for reduced-motion users; hidden slides are inert so focus can't reach them.
+ * Cross-fading slider. Autoplay pauses while keyboard focus is inside (and,
+ * by default, while hovered); reduced-motion users get an instant swap instead
+ * of a fade. Hidden slides are inert so focus can't reach them.
  *
  * <Slider slides={[<img … />, <img … />]} labels={…} className="h-96" />
  */
@@ -43,6 +51,7 @@ export function Slider({
   interval = 6000,
   showArrows = true,
   showDots = true,
+  pauseOnHover = true,
   className,
 }: SliderProps) {
   const total = slides.length
@@ -52,7 +61,7 @@ export function Slider({
   const goTo = useCallback((index: number) => setActive((index + total) % total), [total])
 
   useEffect(() => {
-    if (total < 2 || interval <= 0 || paused || prefersReducedMotion()) return
+    if (total < 2 || interval <= 0 || paused) return
     const id = window.setTimeout(() => goTo(active + 1), interval)
     return () => window.clearTimeout(id)
   }, [active, goTo, interval, paused, total])
@@ -64,9 +73,11 @@ export function Slider({
       aria-roledescription="carousel"
       aria-label={labels.region}
       className={cn('relative isolate overflow-hidden', className)}
-      onMouseEnter={() => setPaused(true)}
+      onMouseEnter={() => pauseOnHover && setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      onFocus={(e) => {
+        if (isKeyboardFocus(e.target)) setPaused(true)
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false)
       }}
@@ -88,7 +99,7 @@ export function Slider({
             aria-hidden={!current}
             inert={!current}
             className={cn(
-              'absolute inset-0 transition-opacity duration-700 ease-out',
+              'absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none',
               current ? 'z-0 opacity-100' : '-z-10 opacity-0',
             )}
           >

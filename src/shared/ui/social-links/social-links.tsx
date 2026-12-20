@@ -21,13 +21,28 @@ function InstagramIcon(props: ComponentProps<'svg'>) {
   )
 }
 
-/** "@handle" from a profile URL such as https://www.instagram.com/handle/. */
-function handleOf(href: string) {
-  const path = new URL(href).pathname.split('/').find(Boolean)
-  return path ? `@${path}` : href
+function FacebookIcon(props: ComponentProps<'svg'>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9Z" />
+    </svg>
+  )
 }
 
-const networks = [{ name: 'Instagram', href: site.social.instagram, Icon: InstagramIcon }] as const
+const networks = [
+  {
+    name: 'Instagram',
+    href: site.social.instagram,
+    handle: '@alsendyanlandassociationasla',
+    Icon: InstagramIcon,
+  },
+  {
+    name: 'Facebook',
+    href: site.social.facebook,
+    handle: 'Al-Sendyan Land Association (ASLA)',
+    Icon: FacebookIcon,
+  },
+] as const
 
 export interface SocialLinksProps {
   /**
@@ -45,7 +60,7 @@ export function SocialLinks({ variant = 'plain', newTabLabel, className }: Socia
   if (variant === 'rows') {
     return (
       <ul className={cn('grid border-t border-border', className)}>
-        {networks.map(({ name, href, Icon }) => (
+        {networks.map(({ name, href, handle, Icon }) => (
           <li key={name} className="border-b border-border">
             <a
               href={href}
@@ -65,7 +80,7 @@ export function SocialLinks({ variant = 'plain', newTabLabel, className }: Socia
                   dir="ltr"
                   className="truncate text-start text-label text-muted-foreground"
                 >
-                  {handleOf(href)}
+                  {handle}
                 </span>
               </span>
               <ArrowUpRight

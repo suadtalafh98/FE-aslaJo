@@ -90,7 +90,7 @@ export const projectContent = {
         },
       ],
       conclusion:
-        'من هنا جاءت فكرة المشروع: رصد ممارسات التكيف الزراعي، واستكشاف مخاطر سوء التكيف، وتحويل التجارب المحلية إلى أدلة تدعم تطوير السياسات المناخية.',
+        'رصد ممارسات التكيف الزراعي، واستكشاف مخاطر سوء التكيف، وتحويل التجارب المحلية إلى أدلة تدعم تطوير السياسات المناخية.',
     },
     objectives: {
       title: 'أهداف المشروع',
@@ -100,6 +100,7 @@ export const projectContent = {
         'تحديد الممارسات التي قد تنطوي على مخاطر سوء التكيف.',
         'مقارنة النتائج الميدانية مع أولويات الخطة الوطنية للتكيف في الأردن.',
         'تطوير توصيات سياساتية قائمة على الأدلة لتعزيز التكيف الزراعي المستدام.',
+        'تدريب وتأهيل الشباب على مفاهيم التكيف مع التغير المناخي وسوء التكيف، وأدوات البحث والعمل الميداني، ودعم مشاركتهم في عملية تقييم السياسات.',
       ],
     },
     methodology: {
@@ -229,7 +230,7 @@ export const projectContent = {
         },
       ],
       conclusion:
-        'That is where the project began: monitoring agricultural adaptation practices, exploring the risks of maladaptation, and turning local experience into evidence that supports climate policy.',
+        'Monitoring agricultural adaptation practices, exploring the risks of maladaptation, and turning local experience into evidence that supports climate policy.',
     },
     objectives: {
       title: 'Project objectives',
@@ -239,6 +240,7 @@ export const projectContent = {
         'Identify practices that may carry risks of maladaptation.',
         "Compare field findings with the priorities of Jordan's National Adaptation Plan.",
         'Develop evidence-based policy recommendations to strengthen sustainable agricultural adaptation.',
+        'Train and qualify young people in the concepts of climate change adaptation and maladaptation and in research and fieldwork tools, and support their participation in policy evaluation.',
       ],
     },
     methodology: {

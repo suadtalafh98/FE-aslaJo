@@ -1,5 +1,8 @@
+import { fieldPhoto } from '@/features/activities'
+import { images } from '@/shared/assets'
 import { useCopy, type Localized } from '@/shared/i18n'
-import { Container, Eyebrow, TreeRings } from '@/shared/ui'
+import { cn } from '@/shared/lib/cn'
+import { Container, Eyebrow, ResponsiveImage, TreeRings } from '@/shared/ui'
 
 const content = {
   ar: {
@@ -30,7 +33,18 @@ const content = {
   mission: { title: string; body: string }
 }>
 
-/** "The trunk": vision and mission side by side on deep green, with growth rings behind. */
+/** Background photo of each card; decorative, so the text carries the meaning. */
+const cards = [
+  { key: 'vision', picture: images.visionMission, overlay: 'bg-deep/80', title: 'text-accent' },
+  {
+    key: 'mission',
+    picture: fieldPhoto('northern-jordan-valley', 1),
+    overlay: 'bg-inverse/80',
+    title: 'text-secondary',
+  },
+] as const
+
+/** "The trunk": vision and mission as two photo-backed cards on deep green. */
 export function VisionMission() {
   const t = useCopy(content)
 
@@ -44,18 +58,28 @@ export function VisionMission() {
         <Eyebrow tone="inverse" className="justify-center">
           {t.eyebrow}
         </Eyebrow>
-        <div className="grid gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-16">
-          <article className="grid content-start gap-6 reveal">
-            <h2 id="vision-title" className="text-heading text-accent">
-              {t.vision.title}
-            </h2>
-            <p className="text-lead">{t.vision.body}</p>
-          </article>
-          <div aria-hidden className="hidden w-px bg-inverse-foreground/25 lg:block" />
-          <article className="grid content-start gap-6 reveal">
-            <h2 className="text-heading text-secondary">{t.mission.title}</h2>
-            <p className="text-lead text-inverse-muted-foreground">{t.mission.body}</p>
-          </article>
+        <div className="grid gap-6 lg:grid-cols-2">
+          {cards.map((card) => (
+            <article
+              key={card.key}
+              className="relative isolate grid min-h-96 content-end gap-6 overflow-hidden rounded-3xl p-8 reveal lg:p-12"
+            >
+              <ResponsiveImage
+                picture={card.picture}
+                alt=""
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                pictureClassName="absolute inset-0 -z-20"
+              />
+              <div aria-hidden className={cn('absolute inset-0 -z-10', card.overlay)} />
+              <h2
+                id={card.key === 'vision' ? 'vision-title' : undefined}
+                className={cn('text-heading', card.title)}
+              >
+                {t[card.key].title}
+              </h2>
+              <p className="text-lead">{t[card.key].body}</p>
+            </article>
+          ))}
         </div>
       </Container>
     </section>

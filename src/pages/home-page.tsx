@@ -2,7 +2,7 @@ import { ArrowLeft, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { FieldGallery, fieldPhoto } from '@/features/activities'
-import { socialImage } from '@/shared/assets'
+import { images, socialImage } from '@/shared/assets'
 import { env } from '@/shared/config/env'
 import { site } from '@/shared/config/site'
 import { useCopy, useLocale, type Localized } from '@/shared/i18n'
@@ -29,6 +29,10 @@ interface HomeCopy {
   hero: {
     /** Page heading, kept for screen readers and SEO; the hero itself is photos only. */
     titleLines: string[]
+    /** Organisation name shown over the photos. */
+    name: string
+    /** Slogan shown under the name. */
+    slogan: string
     /** One per hero photo, in order. */
     imageAlts: string[]
     slider: SliderLabels
@@ -42,11 +46,9 @@ interface HomeCopy {
   }
   leaves: { eyebrow: string; title: string; intro: string; cta: string }
   fruits: {
-    eyebrow: string
     title: string
     body: string
     cta: string
-    motto: string
     imageAlt: string
   }
 }
@@ -60,7 +62,10 @@ const content = {
     },
     hero: {
       titleLines: ['الأرض أمانة...', 'وحمايتها مسؤوليتنا.'],
+      name: 'جمعية أرض السنديان للتنمية البيئية',
+      slogan: 'من الميدان إلى طاولات صنع القرار نحو قرارات مناخية عادلة',
       imageAlts: [
+        'جلسة نقاشية رفيعة المستوى حول الشراكات في العمل المناخي',
         'جلسة حوارية مجتمعية نظمتها أرض السنديان في العقبة',
         'لقاء مع أبناء المجتمع المحلي في وادي الأردن الأوسط',
         'جلسة نقاش جماعية في وادي الأردن الشمالي',
@@ -83,20 +88,19 @@ const content = {
     },
     branches: {
       eyebrow: 'الأغصان',
-      title: 'جذور عملنا',
+      title: 'نطاق أعمالنا',
       items: [
-        { title: 'حماية البيئة', body: 'المساهمة في حماية البيئة الأردنية والموارد الطبيعية.' },
         {
-          title: 'التوعية البيئية',
-          body: 'نشر المعرفة العلمية وتعزيز الوعي البيئي من خلال المحاضرات والندوات وورش العمل.',
+          title: 'المعرفة العلمية',
+          body: 'بناء القدرات ورفع الوعي بالتغير المناخي والقضايا المناخية.',
+        },
+        {
+          title: 'تعزيز المشاركة المجتمعية',
+          body: 'إشراك الشباب والفئات الأكثر هشاشة في صنع القرار، وتقييم السياسات.',
         },
         {
           title: 'التنوع الحيوي',
           body: 'تشجيع استكشاف الطبيعة والتعرف على التنوع الحيوي وأهمية المحافظة عليه.',
-        },
-        {
-          title: 'المبادرات المجتمعية',
-          body: 'دعم الأنشطة والمبادرات التي تجمع بين المسؤولية البيئية والمشاركة المجتمعية.',
         },
       ],
     },
@@ -107,12 +111,10 @@ const content = {
       cta: 'استكشف كل الأنشطة',
     },
     fruits: {
-      eyebrow: 'الثمار',
       title: 'البيئة مسؤولية تجمعنا.',
       body: 'نؤمن أن التغيير الحقيقي يبدأ عندما تتحول المعرفة إلى سلوك، والوعي إلى مشاركة، والعمل الفردي إلى أثر جماعي.',
-      cta: 'كن جزءاً من أرض السنديان',
-      motto: 'متجذّرون في الطبيعة، ننمو من أجل المستقبل.',
-      imageAlt: 'أبناء المجتمع المحلي يشاركون في جلسة حوارية في العقبة',
+      cta: 'تواصل معنا',
+      imageAlt: 'متطوعون من أرض السنديان يزرعون الشتلات في أصص خلال ورشة زراعة',
     },
   },
   en: {
@@ -123,7 +125,10 @@ const content = {
     },
     hero: {
       titleLines: ['The Earth Is Our Responsibility.', 'Protecting It Is Our Mission.'],
+      name: 'Ard Al-Sindyan Association for Environmental Development',
+      slogan: 'From the field to the decision-making table, towards just climate decisions',
       imageAlts: [
+        'A high-level panel discussion on partnerships in climate action',
         'A community dialogue session run by Ard Al-Sindyan in Aqaba',
         'A meeting with local residents in the Central Jordan Valley',
         'A group discussion in the Northern Jordan Valley',
@@ -146,23 +151,19 @@ const content = {
     },
     branches: {
       eyebrow: 'Branches',
-      title: 'The Roots of Our Work',
+      title: 'Our Scope of Work',
       items: [
         {
-          title: 'Environmental Protection',
-          body: "Contributing to the protection of Jordan's environment and natural resources.",
+          title: 'Scientific Knowledge',
+          body: 'Building capacity and raising awareness of climate change and climate issues.',
         },
         {
-          title: 'Environmental Awareness',
-          body: 'Spreading scientific knowledge and environmental awareness through lectures, seminars and workshops.',
+          title: 'Strengthening Community Participation',
+          body: 'Involving young people and the most vulnerable groups in decision-making and policy evaluation.',
         },
         {
           title: 'Biodiversity',
           body: 'Encouraging nature exploration and understanding biodiversity and why it must be preserved.',
-        },
-        {
-          title: 'Community Initiatives',
-          body: 'Supporting activities and initiatives that combine environmental responsibility with community participation.',
         },
       ],
     },
@@ -174,12 +175,10 @@ const content = {
       cta: 'Explore all activities',
     },
     fruits: {
-      eyebrow: 'Fruits',
       title: 'Environmental Protection Brings Us Together.',
       body: 'We believe meaningful change begins when knowledge becomes action, awareness becomes participation, and individual efforts grow into collective impact.',
-      cta: 'Be Part of Ard Al-Sindyan',
-      motto: 'Rooted in Nature. Growing for Tomorrow.',
-      imageAlt: 'Local residents taking part in a dialogue session in Aqaba',
+      cta: 'Contact Us',
+      imageAlt: 'Ard Al-Sindyan volunteers potting seedlings during a planting workshop',
     },
   },
 } satisfies Localized<HomeCopy>
@@ -187,15 +186,17 @@ const content = {
 /** Home page photography, chosen from the field-session photos. */
 const photos = {
   hero: [
+    images.panelDiscussion,
     fieldPhoto('aqaba', 1),
     fieldPhoto('central-jordan-valley', 2),
     fieldPhoto('northern-jordan-valley', 1),
     fieldPhoto('aqaba', 5),
   ],
   roots: fieldPhoto('central-jordan-valley', 1),
-  branchWide: fieldPhoto('northern-jordan-valley', 3),
-  branchSmall: fieldPhoto('aqaba', 7),
-  fruits: fieldPhoto('aqaba', 12),
+  branchWide: images.knowledgeSession,
+  branchMedium: images.policySession,
+  branchSmall: images.communityEmpowerment,
+  fruits: images.contactUs,
 }
 
 const arrow = <ArrowLeft aria-hidden data-directional />
@@ -207,11 +208,16 @@ const branchStyles = [
     number: 'text-accent',
     body: 'text-deep-muted-foreground',
     image: photos.branchWide,
+    overlay: 'bg-deep/60',
+    sizes: '(min-width: 1024px) 58vw, 100vw',
   },
   {
-    card: 'bg-secondary text-secondary-foreground lg:col-span-5',
-    number: 'text-secondary-foreground/25',
-    body: 'text-secondary-foreground/80',
+    card: 'bg-inverse text-inverse-foreground lg:col-span-5',
+    number: 'text-inverse-foreground/40',
+    body: 'text-inverse-muted-foreground',
+    image: photos.branchMedium,
+    overlay: 'bg-inverse/70',
+    sizes: '(min-width: 1024px) 42vw, 100vw',
   },
   {
     card: 'border border-border bg-surface text-surface-foreground lg:col-span-5',
@@ -259,6 +265,7 @@ export function HomePage() {
       <div className="relative">
         <Slider
           labels={t.hero.slider}
+          pauseOnHover={false}
           className="h-[calc(100svh-4.5rem)] min-h-96 bg-deep"
           slides={photos.hero.map((picture, index) => (
             <ResponsiveImage
@@ -271,6 +278,22 @@ export function HomePage() {
             />
           ))}
         />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-t from-deep via-deep/50 to-deep/10"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-20 z-[5] lg:bottom-28">
+          <Container className="grid max-w-5xl justify-items-center gap-6 text-center text-inverse-foreground">
+            <LeafOutline className="h-10 text-accent" />
+            <p className="text-title leading-tight font-bold text-balance drop-shadow-lg sm:text-heading">
+              {t.hero.name}
+            </p>
+            <span aria-hidden className="h-1 w-16 rounded-full bg-accent" />
+            <p className="max-w-3xl rounded-full bg-deep/50 px-6 py-3 text-lead font-medium text-balance text-inverse-foreground backdrop-blur-sm">
+              {t.hero.slogan}
+            </p>
+          </Container>
+        </div>
         <a
           href="#roots"
           className="absolute end-6 bottom-6 z-10 hidden flex-col items-center gap-1 rounded-full bg-deep/60 px-4 py-2 text-caption text-inverse-foreground sm:flex lg:end-8"
@@ -328,7 +351,7 @@ export function HomePage() {
             {t.branches.items.map((item, index) => {
               const style = branchStyles[index]
               if (!style) return null
-              const isPhoto = index === 0
+              const backgroundPhoto = 'overlay' in style ? style : null
               return (
                 <li
                   key={item.title}
@@ -336,17 +359,21 @@ export function HomePage() {
                     'relative isolate flex min-h-80 overflow-hidden reveal',
                     style.card,
                     index === 2 && 'sm:grid sm:grid-cols-2',
+                    index === 2 && index === t.branches.items.length - 1 && 'lg:col-span-12',
                   )}
                 >
-                  {isPhoto && style.image && (
+                  {backgroundPhoto && (
                     <>
                       <ResponsiveImage
-                        picture={style.image}
+                        picture={backgroundPhoto.image}
                         alt=""
-                        sizes="(min-width: 1024px) 58vw, 100vw"
+                        sizes={backgroundPhoto.sizes}
                         pictureClassName="absolute inset-0 -z-20"
                       />
-                      <div aria-hidden className="absolute inset-0 -z-10 bg-deep/60" />
+                      <div
+                        aria-hidden
+                        className={cn('absolute inset-0 -z-10', backgroundPhoto.overlay)}
+                      />
                     </>
                   )}
                   <div className="flex w-full flex-col justify-between gap-10 p-8 lg:p-10">
@@ -363,7 +390,7 @@ export function HomePage() {
                     <ResponsiveImage
                       picture={style.image}
                       alt=""
-                      sizes="(min-width: 1024px) 20vw, 50vw"
+                      sizes="50vw"
                       pictureClassName="hidden sm:block"
                     />
                   )}
@@ -397,7 +424,7 @@ export function HomePage() {
       <section aria-labelledby="fruits-title" className="py-24 lg:py-36">
         <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           <div className="grid justify-items-start gap-8 reveal">
-            <SectionIntro id="fruits-title" eyebrow={t.fruits.eyebrow} title={t.fruits.title} />
+            <SectionIntro id="fruits-title" title={t.fruits.title} />
             <Text variant="lead" tone="muted">
               {t.fruits.body}
             </Text>
@@ -408,18 +435,14 @@ export function HomePage() {
               </Link>
             </Button>
           </div>
-          <figure className="relative pb-12 reveal">
+          <div className="reveal">
             <ResponsiveImage
               picture={photos.fruits}
               alt={t.fruits.imageAlt}
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              pictureClassName="block aspect-[3/2] overflow-hidden rounded-e-[12rem]"
+              sizes="(min-width: 1024px) 32rem, 90vw"
+              pictureClassName="mx-auto block aspect-[4/5] w-full max-w-lg overflow-hidden rounded-e-[12rem]"
             />
-            <figcaption className="absolute start-8 bottom-0 grid max-w-64 gap-3 bg-inverse p-6 text-label text-inverse-foreground">
-              <LeafOutline className="h-8 text-accent" />
-              {t.fruits.motto}
-            </figcaption>
-          </figure>
+          </div>
         </Container>
       </section>
     </>

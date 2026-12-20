@@ -1,19 +1,16 @@
-import { fieldPhoto } from '@/features/activities'
-import { socialImage } from '@/shared/assets'
+import { images, socialImage } from '@/shared/assets'
 import { useCopy, type Localized } from '@/shared/i18n'
 import { usePageMeta } from '@/shared/seo'
-import { BranchLine, Container, OrnamentalNumber, ResponsiveImage, Text } from '@/shared/ui'
+import { BranchLine, Container, OrnamentalNumber, Text } from '@/shared/ui'
 
 import { PageHero } from './components/page-hero'
 import { SectionIntro } from './components/section-intro'
-import { ValuesGrid } from './components/values-grid'
 import { VisionMission } from './components/vision-mission'
 
 interface AboutCopy {
   meta: { title: string; description: string }
   hero: { eyebrow: string; title: string }
   who: { title: string; paragraphs: string[]; areasTitle: string; areas: string[] }
-  oak: { title: string; body: string; parts: { term: string; meaning: string }[]; imageAlt: string }
   objectives: {
     eyebrow: string
     title: string
@@ -30,8 +27,8 @@ const content = {
         'جمعية شبابية بيئية بقيادة نسائية في إربد، تمكّن النساء والشباب والفئات الأكثر هشاشة في الأردن من التكيف مع التغيرات المناخية والمشاركة في صنع السياسات المناخية.',
     },
     hero: {
-      eyebrow: 'هوية أرض السنديان',
-      title: 'شجرة تمتد جذورها في الأرض، وأغصانها نحو المستقبل.',
+      eyebrow: 'جمعية أرض السنديان للتنمية البيئية',
+      title: 'صوت للمجتمعات، ومساحة للتغيير، وأثر يمتد للمستقبل',
     },
     who: {
       title: 'من نحن',
@@ -45,18 +42,6 @@ const content = {
         'بناء القدرات في مجالات الزراعة الذكية مناخيًا وتعزيز الأمن الغذائي.',
         'المناصرة والسياسات البيئية.',
       ],
-    },
-    oak: {
-      title: 'لماذا السنديان؟',
-      body: 'السنديان شجرة صبورة، تنمو ببطء وتعيش طويلاً، وتمنح الظل والمأوى لكائنات كثيرة. اخترنا اسمها لأنها تشبه ما نؤمن به: جذور من القيم والمعرفة، وجذع من الرؤية، وأغصان من العمل، وأوراق من المبادرات، وثمار تبقى للأجيال القادمة.',
-      parts: [
-        { term: 'الجذور', meaning: 'الهوية والقيم' },
-        { term: 'الجذع', meaning: 'الرؤية والرسالة' },
-        { term: 'الأغصان', meaning: 'مجالات العمل' },
-        { term: 'الأوراق', meaning: 'المبادرات والأنشطة' },
-        { term: 'الثمار', meaning: 'الأثر في المجتمع' },
-      ],
-      imageAlt: 'ميسّرة من أرض السنديان تدير جلسة نقاش جماعية في وادي الأردن الشمالي',
     },
     objectives: {
       eyebrow: 'ما نسعى إليه',
@@ -82,8 +67,9 @@ const content = {
         'A women-led youth environmental association in Irbid, empowering women, youth and the most vulnerable groups in Jordan to adapt to climate change and take part in climate decision-making.',
     },
     hero: {
-      eyebrow: 'The Identity of Ard Al-Sindyan',
-      title: 'A tree rooted in the land, branching towards the future.',
+      eyebrow: 'Ard Al-Sindyan Association for Environmental Development',
+      title:
+        'A voice for communities, a space for change, and an impact that reaches into the future',
     },
     who: {
       title: 'Who We Are',
@@ -97,19 +83,6 @@ const content = {
         'Capacity building in climate-smart agriculture and food security.',
         'Environmental advocacy and policy.',
       ],
-    },
-    oak: {
-      title: 'Why the Oak?',
-      body: 'The oak is a patient tree. It grows slowly, lives long, and gives shade and shelter to countless living things. We carry its name because it mirrors what we believe in: roots of values and knowledge, a trunk of vision, branches of action, leaves of initiatives, and fruits that remain for generations to come.',
-      parts: [
-        { term: 'Roots', meaning: 'identity & values' },
-        { term: 'Trunk', meaning: 'vision & mission' },
-        { term: 'Branches', meaning: 'fields of work' },
-        { term: 'Leaves', meaning: 'initiatives & activities' },
-        { term: 'Fruits', meaning: 'community impact' },
-      ],
-      imageAlt:
-        'An Ard Al-Sindyan facilitator leading a group discussion in the Northern Jordan Valley',
     },
     objectives: {
       eyebrow: 'What we work towards',
@@ -136,7 +109,7 @@ export function AboutPage() {
 
   return (
     <>
-      <PageHero picture={fieldPhoto('aqaba', 4)} eyebrow={t.hero.eyebrow} title={t.hero.title} />
+      <PageHero picture={images.about} eyebrow={t.hero.eyebrow} title={t.hero.title} />
 
       {/* ── Who we are ───────────────────────────────────────────────────── */}
       <section aria-labelledby="who-title" className="py-24 lg:py-32">
@@ -159,34 +132,6 @@ export function AboutPage() {
               </ul>
             </div>
           </div>
-        </Container>
-      </section>
-
-      {/* ── Why the oak ──────────────────────────────────────────────────── */}
-      <section aria-labelledby="oak-title" className="bg-muted bg-dots py-24 lg:py-32">
-        <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
-          <div className="grid gap-8 reveal">
-            <Text id="oak-title" variant="heading" tone="emphasis" as="h2">
-              {t.oak.title}
-            </Text>
-            <Text variant="lead" tone="muted">
-              {t.oak.body}
-            </Text>
-            <dl className="grid gap-3 border-s-2 border-border-strong/40 ps-6">
-              {t.oak.parts.map((part) => (
-                <div key={part.term} className="flex flex-wrap gap-x-2">
-                  <dt className="font-semibold text-emphasis">{part.term}:</dt>
-                  <dd className="text-muted-foreground">{part.meaning}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <ResponsiveImage
-            picture={fieldPhoto('northern-jordan-valley', 1)}
-            alt={t.oak.imageAlt}
-            sizes="(min-width: 1024px) 28rem, 90vw"
-            pictureClassName="reveal mx-auto block aspect-[4/5] w-full max-w-md overflow-hidden rounded-arch"
-          />
         </Container>
       </section>
 
@@ -225,8 +170,6 @@ export function AboutPage() {
           </ol>
         </Container>
       </section>
-
-      <ValuesGrid />
     </>
   )
 }

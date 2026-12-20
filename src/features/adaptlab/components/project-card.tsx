@@ -44,7 +44,10 @@ export function ProjectCard({ className }: { className?: string }) {
           </span>
           <span className="block text-title text-deep-muted-foreground">{p.tagline}</span>
         </h2>
-        <p className="text-start text-deep-muted-foreground">{p.why.conclusion}</p>
+        <div className="grid gap-2 text-start">
+          <h3 className="text-body font-bold">{p.why.title}</h3>
+          <p className="text-deep-muted-foreground">{p.why.conclusion}</p>
+        </div>
         <Link
           to={to('/activities/adaptlab-youth')}
           className="inline-flex items-center gap-2 font-medium underline-offset-8 after:absolute after:inset-0 hover:underline [&_svg]:size-5 [&_svg[data-directional]]:ltr:-scale-x-100"

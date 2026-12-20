@@ -14,6 +14,7 @@ export const site = {
   tagline: 'ASLA · SINDYAN',
   social: {
     instagram: 'https://www.instagram.com/alsendyanlandassociationasla/',
+    facebook: 'https://www.facebook.com/p/Al-Sendyan-Land-Association-ASLA-100087742665263/',
   },
   email: 'info@asla-jo.org',
   phone: { display: '+962 7 8111 9345', href: 'tel:+962781119345' },
