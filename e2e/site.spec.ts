@@ -13,6 +13,8 @@ const pages = [
   '/activities',
   '/activities/policy-brief',
   '/activities/adaptlab-youth',
+  '/activities/muntijat',
+  '/activities/climate-dialogue',
   '/news',
   '/news/policy-brief-published',
   '/contact',
@@ -21,6 +23,8 @@ const pages = [
   '/en/activities',
   '/en/activities/policy-brief',
   '/en/activities/adaptlab-youth',
+  '/en/activities/muntijat',
+  '/en/activities/climate-dialogue',
   '/en/news',
   '/en/news/aqaba-dialogue-sessions',
   '/en/contact',
@@ -131,14 +135,19 @@ test('navigation moves focus to the new page content', async ({ page, isMobile }
   await expect(page).toHaveTitle('Contact | Ard Al-Sindyan')
 })
 
-test('governorate filters are shareable URLs', async ({ page }) => {
-  await gotoReady(page, '/en/activities?region=aqaba')
-  await expect(page.getByRole('region', { name: 'Aqaba' })).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Northern Jordan Valley' })).toHaveCount(0)
+test('the activities page lists only the projects', async ({ page }) => {
+  await gotoReady(page, '/en/activities')
+  const main = page.getByRole('main')
+  await expect(main.getByRole('article')).toHaveCount(3)
+  await expect(main.getByRole('heading', { name: 'Aqaba' })).toHaveCount(0)
+})
 
-  await page.getByRole('link', { name: 'All governorates' }).click()
-  await expect(page).toHaveURL('/en/activities')
-  await expect(page.getByRole('region', { name: 'Northern Jordan Valley' })).toBeVisible()
+test('project cards on the activities page open the project pages', async ({ page }) => {
+  await gotoReady(page, '/activities')
+  await page.getByRole('link', { name: /استكشف المشروع مشروع منتجات/ }).click()
+
+  await expect(page).toHaveURL('/activities/muntijat')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('مشروع منتجات')
 })
 
 test('contact page lists email, phone and address', async ({ page }) => {

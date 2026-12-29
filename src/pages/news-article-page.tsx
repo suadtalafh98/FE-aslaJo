@@ -23,26 +23,23 @@ const content = {
   ar: {
     back: 'كل الأخبار',
     gallery: 'صور من الميدان',
-    allPhotos: 'شاهد كل الصور',
     photo: (alt: string, i: number, n: number) => `${alt}، صورة ${i} من ${n}`,
     more: 'أخبار أخرى',
   },
   en: {
     back: 'All news',
     gallery: 'From the field',
-    allPhotos: 'See all photos',
     photo: (alt: string, i: number, n: number) => `${alt}, photo ${i} of ${n}`,
     more: 'More news',
   },
 } satisfies Localized<{
   back: string
   gallery: string
-  allPhotos: string
   photo: (alt: string, index: number, count: number) => string
   more: string
 }>
 
-/** Photos shown in an article's gallery; the full set lives on the activities page. */
+/** Photos shown in an article's gallery. */
 const GALLERY_COUNT = 6
 /** Other articles suggested under the article. */
 const MORE_COUNT = 3
@@ -133,17 +130,9 @@ function Article({ article }: { article: NewsArticle }) {
 
           {region && regionCopy && photos.length > 0 && (
             <section aria-labelledby="gallery-title" className="grid gap-6">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <h2 id="gallery-title" className="text-title font-bold text-emphasis">
-                  {t.gallery}
-                </h2>
-                <Button asChild variant="link">
-                  <Link to={{ pathname: to('/activities'), search: `?region=${region.id}` }}>
-                    {t.allPhotos}
-                    {forward}
-                  </Link>
-                </Button>
-              </div>
+              <h2 id="gallery-title" className="text-title font-bold text-emphasis">
+                {t.gallery}
+              </h2>
               <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
                 {photos.map((photo, index) => (
                   <li key={photo.img.src}>

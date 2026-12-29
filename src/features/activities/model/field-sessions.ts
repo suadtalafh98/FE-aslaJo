@@ -31,10 +31,6 @@ const globs = {
 
 export type RegionId = keyof typeof globs
 
-export function isRegionId(value: unknown): value is RegionId {
-  return typeof value === 'string' && Object.hasOwn(globs, value)
-}
-
 interface RegionCopy {
   name: string
   summary: string

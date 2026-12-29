@@ -34,6 +34,15 @@ const pages: RouteObject[] = [
       import('@/pages/adaptlab-youth-page').then((m) => ({ Component: m.AdaptLabYouthPage })),
   },
   {
+    path: 'activities/muntijat',
+    lazy: () => import('@/pages/muntijat-page').then((m) => ({ Component: m.MuntijatPage })),
+  },
+  {
+    path: 'activities/climate-dialogue',
+    lazy: () =>
+      import('@/pages/climate-dialogue-page').then((m) => ({ Component: m.ClimateDialoguePage })),
+  },
+  {
     path: 'news',
     lazy: () => import('@/pages/news-page').then((m) => ({ Component: m.NewsPage })),
   },
@@ -73,6 +82,8 @@ export const prerenderPaths = [
   '/activities',
   '/activities/policy-brief',
   '/activities/adaptlab-youth',
+  '/activities/muntijat',
+  '/activities/climate-dialogue',
   '/news',
   ...newsSlugs.map((slug) => `/news/${slug}` as const),
   '/contact',

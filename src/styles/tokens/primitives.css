@@ -29,6 +29,9 @@
   /* Clay — warm earth; small labels and icons */
   --color-clay-600: oklch(0.52 0.13 45);
 
+  /* Soil — compost brown; full-width bands and large figures */
+  --color-soil-700: oklch(0.44 0.06 68);
+
   /* Forest — trunk and deep shade */
   --color-forest-700: oklch(0.39 0.045 148);
   --color-forest-800: oklch(0.32 0.03 150);

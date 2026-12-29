@@ -103,6 +103,10 @@ const pairs = [
   ['spark', 'background', TEXT],
   ['spark', 'surface', TEXT],
   ['spark', 'muted', TEXT],
+  // Earth (soil brown)
+  ['earth-foreground', 'earth', TEXT],
+  ['earth', 'surface', TEXT],
+  ['earth', 'muted', TEXT],
   ...['danger', 'success', 'warning', 'info'].flatMap((tone) => [
     [`${tone}-foreground`, tone, TEXT],
     [tone, `${tone}-subtle`, TEXT],

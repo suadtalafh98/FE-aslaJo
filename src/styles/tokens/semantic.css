@@ -41,6 +41,10 @@
   /* Warm clay for eyebrows, ordinal numbers and small icons on light backgrounds. */
   --spark: var(--color-clay-600);
 
+  /* Soil-brown bands and figures (Muntijat project) */
+  --earth: var(--color-soil-700);
+  --earth-foreground: var(--color-ivory-50);
+
   /* Dark green sections (vision & mission, call-out cards) */
   --inverse: var(--color-forest-700);
   --inverse-foreground: var(--color-ivory-50);
@@ -104,6 +108,8 @@
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-spark: var(--spark);
+  --color-earth: var(--earth);
+  --color-earth-foreground: var(--earth-foreground);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
   --color-danger-foreground: var(--danger-foreground);
