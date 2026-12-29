@@ -171,12 +171,10 @@ test('contact page lists email, phone and address', async ({ page }) => {
 test('contact page links to the social profiles in a new tab', async ({ page }) => {
   await gotoReady(page, '/en/contact')
 
-  await expect(page.getByRole('link', { name: /Facebook/ })).toHaveCount(0)
-  for (const name of ['Instagram']) {
+  for (const name of ['Instagram', 'Facebook']) {
     const link = page.getByRole('main').getByRole('link', { name: new RegExp(name) })
     await expect(link).toHaveAttribute('target', '_blank')
     await expect(link).toHaveAttribute('rel', /noopener/)
-    await expect(link).toContainText('@')
   }
 })
 

@@ -100,6 +100,7 @@ const pairs = [
   ['highlight-foreground', 'highlight', TEXT],
   ['primary', 'highlight', TEXT], // dark button on lime call-outs
   ['highlight', 'inverse', TEXT], // lime eyebrows on dark green
+  ['leaf', 'background', LARGE], // highlighted headline phrase
   ['spark', 'background', TEXT],
   ['spark', 'surface', TEXT],
   ['spark', 'muted', TEXT],

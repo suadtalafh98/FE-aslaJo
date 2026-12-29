@@ -16,6 +16,7 @@ import art from './images/art.jpg?responsive'
 import cleanup from './images/cleanup.jpg?responsive'
 import closing from './images/closing.jpg?responsive'
 import community from './images/community.jpg?responsive'
+import contactOak from './images/contact-oak.jpg?responsive'
 import contactUs from './contactus.jpg?responsive'
 import heroOakOg from './images/hero-oak.jpg?og'
 import heroOak from './images/hero-oak.jpg?responsive'
@@ -48,6 +49,7 @@ export const images = {
   closing,
   community,
   communityEmpowerment,
+  contactOak,
   contactUs,
   heroOak,
   irbidAgriculture,

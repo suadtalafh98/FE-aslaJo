@@ -34,6 +34,9 @@
   --accent: var(--color-sage-300);
   --accent-foreground: var(--color-forest-900);
 
+  /* Leaf green for a highlighted phrase inside a large headline. */
+  --leaf: var(--color-olive-500);
+
   /* Fresh-lime fill for call-outs and active highlights; always with its foreground. */
   --highlight: var(--color-lime-200);
   --highlight-foreground: var(--color-forest-900);
@@ -105,6 +108,7 @@
   --color-deep-foreground: var(--deep-foreground);
   --color-deep-muted-foreground: var(--deep-muted-foreground);
   --color-deep-accent: var(--deep-accent);
+  --color-leaf: var(--leaf);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-spark: var(--spark);

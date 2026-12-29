@@ -33,13 +33,11 @@ const networks = [
   {
     name: 'Instagram',
     href: site.social.instagram,
-    handle: '@alsendyanlandassociationasla',
     Icon: InstagramIcon,
   },
   {
     name: 'Facebook',
     href: site.social.facebook,
-    handle: 'Al-Sendyan Land Association (ASLA)',
     Icon: FacebookIcon,
   },
 ] as const
@@ -47,9 +45,9 @@ const networks = [
 export interface SocialLinksProps {
   /**
    * `pill`: outlined buttons. `plain`: text links (footer).
-   * `rows`: full-width rows with icon, name, @handle and an arrow (contact page).
+   * `buttons`: light boxes with icon, name and an arrow (contact page).
    */
-  variant?: 'pill' | 'plain' | 'rows'
+  variant?: 'pill' | 'plain' | 'buttons'
   /** Screen-reader hint appended to each link, e.g. "(opens in a new tab)". */
   newTabLabel: string
   className?: string
@@ -57,36 +55,20 @@ export interface SocialLinksProps {
 
 /** Links to the association's social profiles. External, so they open in a new tab safely. */
 export function SocialLinks({ variant = 'plain', newTabLabel, className }: SocialLinksProps) {
-  if (variant === 'rows') {
+  if (variant === 'buttons') {
     return (
-      <ul className={cn('grid border-t border-border', className)}>
-        {networks.map(({ name, href, handle, Icon }) => (
-          <li key={name} className="border-b border-border">
+      <ul className={cn('flex flex-wrap gap-3', className)}>
+        {networks.map(({ name, href, Icon }) => (
+          <li key={name} className="grow sm:grow-0">
             <a
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-5 py-7 transition-colors duration-(--duration-normal) hover:bg-muted/60 sm:gap-6 sm:px-4"
+              className="flex min-h-12 items-center justify-center gap-3 rounded-md border border-border bg-background px-4 text-label text-foreground transition-colors duration-(--duration-normal) hover:border-border-strong"
             >
-              <span className="grid size-14 shrink-0 place-items-center rounded-2xl border border-border-strong/30 text-emphasis transition-colors duration-(--duration-normal) group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-                <Icon className="size-6" />
-              </span>
-              <span className="grid min-w-0 flex-1 gap-1">
-                <span lang="en" className="text-title font-bold text-emphasis">
-                  {name}
-                </span>
-                <span
-                  lang="en"
-                  dir="ltr"
-                  className="truncate text-start text-label text-muted-foreground"
-                >
-                  {handle}
-                </span>
-              </span>
-              <ArrowUpRight
-                aria-hidden
-                className="size-6 shrink-0 text-emphasis transition-transform duration-(--duration-normal) group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
+              <Icon className="size-5 shrink-0" />
+              <span lang="en">{name}</span>
+              <ArrowUpRight aria-hidden className="size-4 shrink-0 rtl:-scale-x-100" />
               <span className="sr-only">{newTabLabel}</span>
             </a>
           </li>
