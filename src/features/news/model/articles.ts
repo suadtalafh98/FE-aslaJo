@@ -1,5 +1,6 @@
 import { fieldPhoto, regions, type Region, type RegionId } from '@/features/activities'
-import type { Picture } from '@/shared/assets'
+import { images, type Picture } from '@/shared/assets'
+import lcoyClosing from '@/shared/assets/lcoy/handover.jpg?responsive'
 import type { Localized } from '@/shared/i18n'
 
 import { newsSlugs, type NewsSlug } from './slugs'
@@ -34,13 +35,15 @@ export interface NewsArticle {
   galleryRegion?: RegionId
   /** A related page on the site, e.g. the project or the policy brief. */
   link?: { path: string; label: Localized<string> }
+  /** Pages on other sites, e.g. a platform or press coverage. Opened in a new tab. */
+  externalLinks?: { url: string; label: Localized<string> }[]
   copy: Localized<ArticleCopy>
 }
 
 /**
- * News articles. Every fact here comes from content already published on the site: the
- * AdaptLab Youth project page (closing-ceremony presentation), the policy brief and the
- * field-session archive. Nothing is invented; dates are left out until they are confirmed.
+ * News articles. The platform launch is the association's own text; the LCOY story only uses
+ * details shown on the conference page, and the compost-training story follows the JO24
+ * report it links to. Dates are left out until they are confirmed.
  */
 const articles = {
   'adaptlab-closing-ceremony': {
@@ -51,178 +54,123 @@ const articles = {
       path: '/activities/adaptlab-youth',
       label: { ar: 'تعرّف على مشروع AdaptLab Youth', en: 'About AdaptLab Youth' },
     },
+    externalLinks: [
+      {
+        url: 'https://ee.kobotoolbox.org/x/5B2MjDrp',
+        label: { ar: 'أبلغ الآن من خلال المنصة', en: 'Report now on the platform' },
+      },
+      {
+        url: 'https://img.alwakeelnews.com/Section_1/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%85%D8%AD%D9%84%D9%8A%D8%A9/%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A3%D8%B1%D8%B6-%D8%A7%D9%84%D8%B3%D9%86%D8%AF%D9%8A%D8%A7%D9%86-%D8%AA%D8%B7%D9%84%D9%82-%D9%85%D9%86%D8%B5%D8%A9-%D9%84%D9%84%D8%B1%D8%B5%D8%AF-%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%D9%8A-%D9%84%D8%AA%D9%88%D8%AB%D9%8A%D9%82-%D8%A7%D8%AB%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AE%D9%8A_802925',
+        label: {
+          ar: 'اقرأ الخبر في الوكيل الإخباري',
+          en: 'Read the story on Alwakeel News (Arabic)',
+        },
+      },
+    ],
     copy: {
       ar: {
-        title: 'الحفل الختامي لمشروع AdaptLab Youth وإطلاق منصة الرصد المجتمعي',
+        title: 'جمعية أرض السنديان للتنمية البيئية تطلق منصة للإبلاغ عن المخاطر المناخية',
         summary:
-          'اختتمت أرض السنديان مشروع AdaptLab Youth بحفل استعرض نتائج الرصد الميداني وموجز السياسات، وأطلق منصة لتوثيق الأضرار والمخاطر المناخية.',
+          'منصة إلكترونية تُمكّن المزارعين من الإبلاغ عن المخاطر المناخية التي تواجه مزارعهم، وتوثيق آثارها واحتياجاتهم.',
         body: [
-          'نظّمت جمعية أرض السنديان للتنمية البيئية الحفل الختامي لمشروع AdaptLab Youth – الشباب في العمل المناخي، المنفّذ بدعم من مؤسسة آنا ليند.',
-          'استعرض الحفل أبرز نتائج الرصد الميداني واستبيانات المزارعين، والتحديات المناخية وممارسات التكيّف وسوء التكيّف المرصودة في المناطق المستهدفة، وشارك أبرز نتائج موجز السياسات مع الخبراء وصنّاع القرار والمجتمع المحلي.',
-          'وناقش المشاركون كيفية تحليل الممارسات الزراعية وآثارها ضمن مفاهيم التكيّف وسوء التكيّف، وربط التجارب المحلية بأطر العمل المناخي الوطنية والعالمية.',
-          'وشهد الحفل إطلاق منصة الرصد المجتمعي، والتعريف بآليات استخدامها في توثيق الأضرار والمخاطر المناخية، ورصد ممارسات التكيّف والاحتياجات وتحديد البؤر الساخنة.',
+          'في ظل التحديات المتزايدة التي يفرضها التغير المناخي على القطاع الزراعي، تطلق جمعية أرض السنديان للتنمية البيئية منصة إلكترونية تُمكّن المزارعين من الإبلاغ عن المخاطر المناخية التي تواجه مزارعهم، وتوثيق آثارها واحتياجاتهم، لتكون هذه البلاغات جسراً للتواصل والتشبيك مع الخبراء والجهات الرسمية والحكومية المعنية، والمساهمة في الوصول إلى استجابات وحلول مناسبة.',
+          'مخاطر مزرعتك لابد أن تُسمع.. واحتياجاتك يجب أن تصل.',
+          '📍 لا تتردد في الإبلاغ عن أي خطر مناخي تواجهه مزرعتك، فكل بلاغ يساهم في بناء صورة أوضح عن التحديات الزراعية، ويدعم جهود التكيّف وتعزيز صمود المجتمعات الزراعية.',
+          'يأتي إطلاق المنصة ضمن مشروع AdaptLab Youth | الشباب في العمل المناخي.',
         ],
         coverAlt: 'ميسّرة تتحدث إلى المشاركين أمام لافتة أرض السنديان في العقبة',
       },
       en: {
-        title: 'AdaptLab Youth closing ceremony launches a community monitoring platform',
+        title:
+          'Ard Al-Sindyan for Environmental Development launches a platform for reporting climate risks',
         summary:
-          'Ard Al-Sindyan closed the AdaptLab Youth project with a ceremony that presented the field findings and the policy brief, and launched a platform for documenting climate damage and risks.',
+          'An online platform that lets farmers report the climate risks facing their farms and document the effects and their needs.',
         body: [
-          'Ard Al-Sindyan for Environmental Development held the closing ceremony of AdaptLab Youth – Youth in Climate Action, a project supported by the Anna Lindh Foundation.',
-          'The ceremony presented the main findings of the field monitoring and the farmer surveys, the climate challenges, and the adaptation and maladaptation practices observed in the target areas, and shared the key findings of the policy brief with experts, decision-makers and the local community.',
-          'Participants discussed how to analyse farming practices and their effects through the concepts of adaptation and maladaptation, and how to connect local experience with national and global climate frameworks.',
-          'The ceremony also launched the community monitoring platform, introducing how it is used to document climate damage and risks, track adaptation practices and needs, and identify hotspots.',
+          'As climate change places growing pressure on agriculture, Ard Al-Sindyan for Environmental Development is launching an online platform that lets farmers report the climate risks facing their farms and document the effects and their needs. The reports will serve as a bridge to experts and the relevant official and government bodies, and help in reaching suitable responses and solutions.',
+          'The risks to your farm must be heard, and your needs must get through.',
+          '📍 Do not hesitate to report any climate risk your farm faces. Every report helps build a clearer picture of the challenges in agriculture, and supports adaptation and the resilience of farming communities.',
+          'The platform is launched as part of the AdaptLab Youth | Youth in Climate Action project.',
         ],
         coverAlt:
           'A facilitator addressing participants in front of the Ard Al-Sindyan banner in Aqaba',
       },
     },
   },
-  'policy-brief-published': {
-    slug: 'policy-brief-published',
-    category: 'publications',
-    cover: fieldPhoto('central-jordan-valley', 1),
+  'lcoy-2025-closing': {
+    slug: 'lcoy-2025-closing',
+    category: 'projects',
+    cover: lcoyClosing,
     link: {
-      path: '/activities/policy-brief',
-      label: { ar: 'اقرأ موجز السياسات', en: 'Read the policy brief' },
+      path: '/activities/lcoy',
+      label: { ar: 'شاهد صور المؤتمر', en: 'See the conference photos' },
     },
+    externalLinks: [
+      {
+        url: 'https://petra.gov.jo/grades/index.php/ar/news/%D8%A7%D8%AE%D8%AA%D8%AA%D8%A7%D9%85-%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D9%85%D8%A4%D8%AA%D9%85%D8%B1-%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A-%D9%84%D9%84%D8%AA%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AE%D9%8A',
+        label: { ar: 'اقرأ الخبر في وكالة بترا', en: 'Read the story on Petra (Arabic)' },
+      },
+    ],
     copy: {
       ar: {
-        title: 'موجز سياسات جديد: من التكيّف إلى تجنّب سوء التكيّف',
+        title: 'اختتام فعاليات مؤتمر الشباب المحلي للتغير المناخي',
         summary:
-          'يعرض الموجز نتائج استبيان شمل 75 مزارعاً في أربع مناطق ميدانية، ويقدّم ثماني توصيات سياساتية لتعزيز التكيّف الزراعي المستدام في الأردن.',
+          'اختُتمت في جامعة الشرق الأوسط في عمّان فعاليات مؤتمر الشباب المحلي للتغير المناخي LCOY 2025.',
         body: [
-          'أصدرت أرض السنديان، ضمن مشروع AdaptLab Youth، موجز السياسات «من التكيّف إلى تجنّب سوء التكيّف: نحو ممارسات زراعية مستدامة في مواجهة التغيّر المناخي في الأردن».',
-          'يستند الموجز إلى 75 استجابة مؤهلة من المزارعين في المناطق الميدانية: وادي عربة، وعمّان، والمشارع، والرمثا. وكان الارتفاع الشديد في درجات الحرارة أكثر التحديات المناخية التي ذكرها المزارعون (47 من 75)، يليه نقص الأمطار أو تأخرها (40)، ثم الجفاف أو نقص مياه الري (39).',
-          'ويقارن الموجز النتائج الميدانية بأولويات الخطة الوطنية للتكيّف في الأردن، ويقدّم ثماني توصيات سياساتية قائمة على الأدلة.',
+          'اختُتمت في جامعة الشرق الأوسط في عمّان فعاليات مؤتمر الشباب المحلي للتغير المناخي LCOY 2025، الذي عُقد بعنوان "الشباب في قلب المساهمات المحددة وطنيا NDC".',
+          'وناقشت جلسات المنطقة الزرقاء أثر الشراكات، والعدالة المناخية وأثر التغير المناخي على الفئات الأكثر هشاشة، وواقع قطاع الطاقة.',
+          'وضمّت المنطقة الخضراء جلسات وأنشطة عن البصمة الكربونية، ومحاكاة مؤتمر الأطراف، وتقنيات الحصاد المائي، وصناعة القصة البيئية المؤثرة، إلى جانب توزيع الأشتال وأنشطة للأطفال.',
         ],
-        coverAlt: 'متطوعة من أرض السنديان تحاور سيدات من المجتمع المحلي في وادي الأردن الأوسط',
+        coverAlt: 'الحضور يصفّقون في قاعة المؤتمر',
       },
       en: {
-        title: 'New policy brief: From Adaptation to Avoiding Maladaptation',
+        title: 'Local Conference of Youth on Climate Change concludes',
         summary:
-          'The brief presents a survey of 75 farmers across four field areas and makes eight policy recommendations to strengthen sustainable agricultural adaptation in Jordan.',
+          'The Local Conference of Youth on Climate Change (LCOY) 2025 has concluded at Middle East University in Amman.',
         body: [
-          'As part of AdaptLab Youth, Ard Al-Sindyan published the policy brief “From Adaptation to Avoiding Maladaptation: Towards sustainable agricultural practices in the face of climate change in Jordan”.',
-          'The brief draws on 75 qualified responses from farmers in four field areas: Wadi Araba, Amman, Al-Mashare’ and Ramtha. Extreme heat was the climate challenge farmers cited most (47 of 75), followed by low or late rainfall (40) and drought or irrigation water shortage (39).',
-          'It compares the field findings with the priorities of Jordan’s National Adaptation Plan and makes eight evidence-based policy recommendations.',
+          'The Local Conference of Youth on Climate Change (LCOY) 2025 has concluded at Middle East University in Amman. Its theme was “Youth at the heart of the Nationally Determined Contributions (NDC)”.',
+          'Blue Zone sessions discussed the impact of partnerships, climate justice and the effect of climate change on the most vulnerable groups, and the state of the energy sector.',
+          'The Green Zone offered sessions and activities on the carbon footprint, a COP simulation, water harvesting and environmental storytelling, along with seedling distribution and activities for children.',
+        ],
+        coverAlt: 'The audience applauding in the conference hall',
+      },
+    },
+  },
+  'compost-training': {
+    slug: 'compost-training',
+    category: 'projects',
+    date: '2023-08-17',
+    cover: images.newsCover,
+    externalLinks: [
+      {
+        url: 'https://jo24.net/article/480675',
+        label: { ar: 'اقرأ الخبر في جو 24', en: 'Read the story on JO24 (Arabic)' },
+      },
+    ],
+    copy: {
+      ar: {
+        title: 'جمعية أرض السنديان تدريب عاملات في الزراعة على صناعة السماد العضوي',
+        summary:
+          'اختتمت الجمعية في محافظة إربد مشروع "مُنتِجات" لتدريب النساء العاملات في القطاع الزراعي على صناعة السماد العضوي (الكومبوست).',
+        body: [
+          'اختتمت جمعية أرض السنديان للتنمية البيئية في محافظة إربد مشروع "مُنتِجات" لتدريب النساء العاملات في القطاع الزراعي على صناعة السماد العضوي (الكومبوست).',
+          'استمر المشروع أسبوعين، ودرّب عشر سيدات من صاحبات المشاريع الزراعية الصغيرة والمتوسطة، بالشراكة مع الكلية الجامعية الوطنية للتكنولوجيا (NUCT)، وبدعم من مؤسسة رواد المستقبل لتمكين أفراد المجتمعات في المجالات البيئية والتعليمية.',
+          'وتنوعت الورش بين النظرية والعملية، بالتعاون مع بلدية إربد الكبرى التي تنتج السماد العضوي من مخلفات الخضار والفواكه والأشجار بدلاً من التخلص منها كنفايات.',
+          'ويحاكي المشروع أهداف الجمعية الأساسية، وعلى رأسها دمج التنمية البيئية في عجلة الاقتصاد الوطني، بما يسهم في استدامة الموارد وتخفيف التلوث البيئي.',
+        ],
+        coverAlt: 'حضور يجلسون على العشب أمام شاشة كبيرة تعرض أرضًا متشققة من الجفاف',
+      },
+      en: {
+        title: 'Ard Al-Sindyan trains women farm workers to make organic compost',
+        summary:
+          'The association concluded “Muntijat” in Irbid Governorate, a project that trained women working in agriculture to make organic compost.',
+        body: [
+          'Ard Al-Sindyan for Environmental Development concluded “Muntijat” in Irbid Governorate, a project that trained women working in agriculture to make organic compost.',
+          'Over two weeks, the project trained ten women who own small and medium-sized farming businesses. It was run in partnership with the National University College of Technology (NUCT), with support from the Ruwad Al-Mustaqbal foundation, which works to empower communities in the environmental and educational fields.',
+          'The workshops were both theoretical and practical, and were held in cooperation with Greater Irbid Municipality, which makes compost from vegetable, fruit and tree waste instead of discarding it.',
+          'The project reflects the association’s core goals, above all making environmental development part of the national economy, which helps sustain resources and reduce pollution.',
         ],
         coverAlt:
-          'An Ard Al-Sindyan volunteer talking with local women in the Central Jordan Valley',
-      },
-    },
-  },
-  'aqaba-dialogue-sessions': {
-    slug: 'aqaba-dialogue-sessions',
-    category: 'field',
-    cover: fieldPhoto('aqaba', 1),
-    galleryRegion: 'aqaba',
-    copy: {
-      ar: {
-        title: 'جلسات حوارية مع أهالي قطر ورحمة في العقبة',
-        summary:
-          'جلسات حوارية بالتعاون مع البلدية للاستماع إلى احتياجات المجتمع المحلي وأولوياته البيئية.',
-        body: [
-          'عقدت أرض السنديان جلسات حوارية مع أهالي منطقة قطر ورحمة في العقبة، بالتعاون مع البلدية، للاستماع إلى احتياجات المجتمع المحلي وأولوياته البيئية.',
-          'وجاءت الجلسات ضمن الزيارات الميدانية والمشاركة المجتمعية في مشروع AdaptLab Youth، وعُقدت في قاعة بلدية قطر ورحمة.',
-        ],
-        coverAlt: 'جلسة حوارية مجتمعية نظمتها أرض السنديان في العقبة',
-      },
-      en: {
-        title: 'Dialogue sessions with residents of Qatar and Rahma, Aqaba',
-        summary:
-          'Dialogue sessions, held with the municipality, to hear the local community’s needs and environmental priorities.',
-        body: [
-          'Ard Al-Sindyan held dialogue sessions with residents of Qatar and Rahma in Aqaba, together with the municipality, to hear the local community’s needs and environmental priorities.',
-          'The sessions were part of the AdaptLab Youth field visits and community engagement, and took place in the Qatar and Rahma municipality hall.',
-        ],
-        coverAlt: 'A community dialogue session run by Ard Al-Sindyan in Aqaba',
-      },
-    },
-  },
-  'central-jordan-valley-interviews': {
-    slug: 'central-jordan-valley-interviews',
-    category: 'field',
-    cover: fieldPhoto('central-jordan-valley', 2),
-    galleryRegion: 'central-jordan-valley',
-    copy: {
-      ar: {
-        title: 'لقاءات ومقابلات مع المجتمع المحلي في وادي الأردن الأوسط',
-        summary: 'لقاءات ومقابلات فردية مع أبناء المجتمع المحلي لجمع آرائهم وتجاربهم.',
-        body: [
-          'التقى فريق أرض السنديان بأبناء المجتمع المحلي في وادي الأردن الأوسط، وأجرى مقابلات فردية لجمع آرائهم وتجاربهم.',
-          'وتأتي هذه اللقاءات ضمن العمل الميداني لمشروع AdaptLab Youth، الذي يرصد ممارسات التكيّف الزراعي ويستمع إلى تجارب المزارعين وملاحظاتهم.',
-        ],
-        coverAlt: 'لقاء مع أبناء المجتمع المحلي في وادي الأردن الأوسط',
-      },
-      en: {
-        title: 'Meetings and interviews with residents of the Central Jordan Valley',
-        summary:
-          'Meetings and one-to-one interviews with local residents to gather their views and experiences.',
-        body: [
-          'The Ard Al-Sindyan team met residents of the Central Jordan Valley and held one-to-one interviews to gather their views and experiences.',
-          'The meetings were part of the AdaptLab Youth fieldwork, which documents agricultural adaptation practices and listens to farmers’ experiences and observations.',
-        ],
-        coverAlt: 'A meeting with local residents in the Central Jordan Valley',
-      },
-    },
-  },
-  'northern-jordan-valley-discussions': {
-    slug: 'northern-jordan-valley-discussions',
-    category: 'field',
-    cover: fieldPhoto('northern-jordan-valley', 1),
-    galleryRegion: 'northern-jordan-valley',
-    copy: {
-      ar: {
-        title: 'جلسات نقاش جماعية في وادي الأردن الشمالي',
-        summary: 'جلسات نقاش تجمع أفراد المجتمع حول قضايا البيئة والتنمية المستدامة.',
-        body: [
-          'نظّمت أرض السنديان جلسات نقاش جماعية في وادي الأردن الشمالي، جمعت أفراد المجتمع حول قضايا البيئة والتنمية المستدامة.',
-          'وتأتي الجلسات ضمن الزيارات الميدانية والمشاركة المجتمعية في مشروع AdaptLab Youth.',
-        ],
-        coverAlt: 'جلسة نقاش جماعية في وادي الأردن الشمالي',
-      },
-      en: {
-        title: 'Group discussions in the Northern Jordan Valley',
-        summary:
-          'Discussions bringing community members together around environmental and sustainable-development issues.',
-        body: [
-          'Ard Al-Sindyan held group discussions in the Northern Jordan Valley, bringing community members together around environmental and sustainable-development issues.',
-          'The sessions were part of the AdaptLab Youth field visits and community engagement.',
-        ],
-        coverAlt: 'A group discussion in the Northern Jordan Valley',
-      },
-    },
-  },
-  'youth-climate-training': {
-    slug: 'youth-climate-training',
-    category: 'projects',
-    cover: fieldPhoto('northern-jordan-valley', 3),
-    link: {
-      path: '/activities/adaptlab-youth',
-      label: { ar: 'تعرّف على مراحل المشروع', en: 'See the project phases' },
-    },
-    copy: {
-      ar: {
-        title: 'تدريب 10 شباب وشابات على التكيّف المناخي والعمل الميداني',
-        summary:
-          'انطلق مشروع AdaptLab Youth ببناء قدرات فريق شبابي على مفاهيم التكيّف وسوء التكيّف وأدوات البحث الميداني.',
-        body: [
-          'في المرحلة الأولى من مشروع AdaptLab Youth، درّبت أرض السنديان 10 شباب وشابات على مفاهيم التكيّف مع التغيّر المناخي وسوء التكيّف، وأدوات البحث والعمل الميداني.',
-          'وشكّل الفريق نواة المراحل التالية من المشروع: تصميم أدوات البحث وجمع البيانات، ثم الزيارات الميدانية واللقاءات مع المزارعين في المناطق المستهدفة.',
-        ],
-        coverAlt: 'جلسة نقاش جماعية في وادي الأردن الشمالي',
-      },
-      en: {
-        title: '10 young people trained in climate adaptation and fieldwork',
-        summary:
-          'AdaptLab Youth began by training a youth team in adaptation, maladaptation and field-research tools.',
-        body: [
-          'In the first phase of AdaptLab Youth, Ard Al-Sindyan trained 10 young women and men in the concepts of climate-change adaptation and maladaptation, and in research and fieldwork tools.',
-          'The team went on to carry the project’s next phases: designing the research tools and collecting data, then the field visits and meetings with farmers in the target areas.',
-        ],
-        coverAlt: 'A group discussion in the Northern Jordan Valley',
+          'People sitting on the grass in front of a large screen showing drought-cracked land',
       },
     },
   },

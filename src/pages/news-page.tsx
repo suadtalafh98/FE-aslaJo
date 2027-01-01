@@ -1,6 +1,5 @@
-import { fieldPhoto } from '@/features/activities'
 import { NewsCard, newsArticles } from '@/features/news'
-import { socialImage } from '@/shared/assets'
+import { images, socialImage } from '@/shared/assets'
 import { useCopy, type Localized } from '@/shared/i18n'
 import { usePageMeta } from '@/shared/seo'
 import { Container, Text } from '@/shared/ui'
@@ -38,8 +37,6 @@ const content = {
   more: string
 }>
 
-const heroPhoto = fieldPhoto('aqaba', 12)
-
 export function NewsPage() {
   const t = useCopy(content)
   usePageMeta({ ...t.meta, path: '/news', image: socialImage })
@@ -48,7 +45,7 @@ export function NewsPage() {
 
   return (
     <>
-      <PageHero picture={heroPhoto} eyebrow={t.eyebrow} title={t.title}>
+      <PageHero picture={images.newsCover} eyebrow={t.eyebrow} title={t.title}>
         <Text variant="lead" tone="inverse-muted" className="max-w-2xl">
           {t.description}
         </Text>

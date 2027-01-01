@@ -13,20 +13,22 @@ const pages = [
   '/activities',
   '/activities/policy-brief',
   '/activities/adaptlab-youth',
-  '/activities/muntijat',
+  '/activities/lcoy',
+  '/activities/eco-media',
   '/activities/climate-dialogue',
   '/news',
-  '/news/policy-brief-published',
+  '/news/lcoy-2025-closing',
   '/contact',
   '/en',
   '/en/about',
   '/en/activities',
   '/en/activities/policy-brief',
   '/en/activities/adaptlab-youth',
-  '/en/activities/muntijat',
+  '/en/activities/lcoy',
+  '/en/activities/eco-media',
   '/en/activities/climate-dialogue',
   '/en/news',
-  '/en/news/aqaba-dialogue-sessions',
+  '/en/news/lcoy-2025-closing',
   '/en/contact',
 ]
 
@@ -144,10 +146,14 @@ test('the activities page lists only the projects', async ({ page }) => {
 
 test('project cards on the activities page open the project pages', async ({ page }) => {
   await gotoReady(page, '/activities')
-  await page.getByRole('link', { name: /استكشف المشروع مشروع منتجات/ }).click()
+  await page
+    .getByRole('link', { name: /استكشف المشروع مؤتمر الشباب المحلي للتغير المناخي LCOY 2025/ })
+    .click()
 
-  await expect(page).toHaveURL('/activities/muntijat')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('مشروع منتجات')
+  await expect(page).toHaveURL('/activities/lcoy')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'مؤتمر الشباب المحلي للتغير المناخي LCOY 2025',
+  )
 })
 
 test('contact page lists email, phone and address', async ({ page }) => {

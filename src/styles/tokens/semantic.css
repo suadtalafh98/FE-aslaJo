@@ -44,7 +44,7 @@
   /* Warm clay for eyebrows, ordinal numbers and small icons on light backgrounds. */
   --spark: var(--color-clay-600);
 
-  /* Soil-brown bands and figures (Muntijat project) */
+  /* Soil-brown bands and figures */
   --earth: var(--color-soil-700);
   --earth-foreground: var(--color-ivory-50);
 

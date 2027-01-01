@@ -55,9 +55,9 @@
   --color-blue-50: oklch(0.97 0.014 240);
   --color-blue-700: oklch(0.5 0.16 250);
 
-  /* Fonts — self-hosted via @fontsource (see globals.css). */
-  --font-arabic: 'IBM Plex Sans Arabic', 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-latin: 'Manrope Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  /* Fonts — self-hosted (see ../fonts.css). */
+  --font-arabic: 'Symbio AR+LT', ui-sans-serif, system-ui, sans-serif;
+  --font-latin: 'Symbio AR+LT', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
 
   /* Radius — the brand is mostly square; pills for buttons and chips. */

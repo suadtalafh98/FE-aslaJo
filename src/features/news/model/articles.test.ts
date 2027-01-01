@@ -29,7 +29,7 @@ describe('news articles', () => {
   })
 
   it('recognises known slugs only', () => {
-    expect(isNewsSlug('policy-brief-published')).toBe(true)
+    expect(isNewsSlug('lcoy-2025-closing')).toBe(true)
     expect(isNewsSlug('nope')).toBe(false)
   })
 })

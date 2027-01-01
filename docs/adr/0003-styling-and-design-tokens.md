@@ -20,7 +20,7 @@ Rules:
 - Components use only semantic utilities, never primitives or hex values.
 - Layout uses logical properties only (`ms-*`, `ps-*`, `start-*`, `text-start`), so RTL/LTR mirror automatically. Directional icons carry `data-directional` and flip in LTR.
 - **No letter-spacing on Arabic** (it breaks joined letters): tracking tokens are 0 by default and set only under `:root:lang(en)`.
-- The font stack switches on `lang`: IBM Plex Sans Arabic first for Arabic, Manrope first for English. Fonts are self-hosted (`@fontsource`), only needed weights, `font-display: swap`, subset by `unicode-range`.
+- One font family, Symbio AR+LT, covers Arabic and Latin. It is self-hosted (`src/styles/fonts`), only needed weights, `font-display: swap`.
 - Scroll reveal is a CSS scroll-driven animation (`reveal` utility): zero JS, disabled under `prefers-reduced-motion`, and content is always visible without support.
 - `cn()` (tailwind-merge) is configured with the custom type scale — keep it in sync.
 

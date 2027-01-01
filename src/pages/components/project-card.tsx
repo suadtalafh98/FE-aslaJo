@@ -3,15 +3,17 @@ import { useId, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { useCopy, useLocale, type Localized } from '@/shared/i18n'
-import { Eyebrow } from '@/shared/ui'
 
 const content = {
-  ar: { eyebrow: 'مشروع', cta: 'استكشف المشروع' },
-  en: { eyebrow: 'Project', cta: 'Explore the project' },
-} satisfies Localized<{ eyebrow: string; cta: string }>
+  ar: { cta: 'استكشف المشروع' },
+  en: { cta: 'Explore the project' },
+} satisfies Localized<{ cta: string }>
+
+/** Size of a card's photo: beside the text on tablets, above it otherwise. */
+export const projectCardMedia = 'aspect-[3/2] sm:aspect-auto sm:h-full lg:aspect-[3/2] lg:h-auto'
 
 /**
- * Feature card linking to a project's page. The whole card is clickable through the
+ * Compact card linking to a project's page. The whole card is clickable through the
  * stretched link, which screen readers announce together with the project name.
  */
 export function ProjectCard({
@@ -20,7 +22,6 @@ export function ProjectCard({
   nameLang,
   tagline,
   media,
-  children,
 }: {
   /** Locale-neutral path of the project's page. */
   path: string
@@ -28,9 +29,8 @@ export function ProjectCard({
   /** Set when the name is not in the page's language. */
   nameLang?: string
   tagline: string
-  /** The photo; it should fill its grid cell. */
+  /** The photo, sized with `projectCardMedia`. */
   media: ReactNode
-  children: ReactNode
 }) {
   const t = useCopy(content)
   const { to } = useLocale()
@@ -40,23 +40,19 @@ export function ProjectCard({
   return (
     <article
       aria-labelledby={titleId}
-      className="group relative isolate grid overflow-hidden rounded-3xl bg-deep text-deep-foreground md:grid-cols-[1.1fr_1fr]"
+      className="group relative isolate grid overflow-hidden rounded-2xl border border-border bg-surface transition-shadow duration-(--duration-slow) focus-within:shadow-lg hover:shadow-lg sm:grid-cols-[2fr_3fr] lg:grid-cols-1 lg:grid-rows-[auto_1fr]"
     >
       {media}
-      <div className="grid content-center justify-items-start gap-5 p-8 lg:p-12">
-        <Eyebrow tone="inverse">{t.eyebrow}</Eyebrow>
-        <h2 id={titleId} className="text-heading">
-          <span lang={nameLang} className="block">
-            {name}
-          </span>
-          <span className="block text-title text-deep-muted-foreground">{tagline}</span>
+      <div className="flex flex-col items-start gap-3 p-6">
+        <h2 id={titleId} className="text-title font-bold text-balance">
+          <span lang={nameLang}>{name}</span>
         </h2>
-        <div className="grid gap-2 text-start">{children}</div>
+        <p className="text-start text-muted-foreground">{tagline}</p>
         <Link
           id={linkId}
           aria-labelledby={`${linkId} ${titleId}`}
           to={to(path)}
-          className="inline-flex items-center gap-2 font-medium underline-offset-8 after:absolute after:inset-0 hover:underline [&_svg]:size-5 [&_svg[data-directional]]:ltr:-scale-x-100"
+          className="mt-auto inline-flex items-center gap-2 pt-3 text-label text-emphasis underline-offset-8 after:absolute after:inset-0 hover:underline [&_svg]:size-4 [&_svg[data-directional]]:ltr:-scale-x-100"
         >
           {t.cta}
           <ArrowLeft aria-hidden data-directional />

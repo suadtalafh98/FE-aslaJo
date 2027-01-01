@@ -18,17 +18,25 @@ import closing from './images/closing.jpg?responsive'
 import community from './images/community.jpg?responsive'
 import contactOak from './images/contact-oak.jpg?responsive'
 import contactUs from './contactus.jpg?responsive'
+import ecoMediaFirstReport from './eco-media/first-report.png?responsive'
+import ecoMediaGroups from './eco-media/discussion-groups.jpg?responsive'
+import ecoMediaMeeting from './eco-media/team-meeting.jpg?responsive'
+import ecoMediaParliament from './eco-media/parliament-discussion.jpg?responsive'
+import ecoMediaResidents from './eco-media/residents.jpg?responsive'
+import ecoMediaTraining from './eco-media/training.jpg?responsive'
+import ecoMediaWriting from './eco-media/report-writing.jpg?responsive'
 import heroOakOg from './images/hero-oak.jpg?og'
 import heroOak from './images/hero-oak.jpg?responsive'
 import irbidAgriculture from './irabid.jpg?responsive'
 import lecture from './images/lecture.jpg?responsive'
-import lcoyAmman from './locaoy.jpg?responsive'
+import lcoyCover from './lcoy/cover.jpg?responsive'
 import mashareFarmers from './valley.jpg?responsive'
 import knowledgeSession from './mywork/knowleged01.jpg?responsive'
 import policySession from './mywork/sharing.jpg?responsive'
 import roots from './images/roots.jpg?responsive'
 import workshop from './images/workshop.jpg?responsive'
 import communityEmpowerment from './mywork/03.jpg?responsive'
+import newsCover from './news-cover.jpg?responsive'
 import panelDiscussion from './slider/panel-discussion.jpg?responsive'
 import visionMission from './vision-mission.jpg?responsive'
 
@@ -51,12 +59,20 @@ export const images = {
   communityEmpowerment,
   contactOak,
   contactUs,
+  ecoMediaFirstReport,
+  ecoMediaGroups,
+  ecoMediaMeeting,
+  ecoMediaParliament,
+  ecoMediaResidents,
+  ecoMediaTraining,
+  ecoMediaWriting,
   heroOak,
   irbidAgriculture,
   knowledgeSession,
-  lcoyAmman,
+  lcoyCover,
   lecture,
   mashareFarmers,
+  newsCover,
   panelDiscussion,
   policySession,
   roots,

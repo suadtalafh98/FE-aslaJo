@@ -1,14 +1,13 @@
 import { projectContent, projectPhotos } from '@/features/adaptlab'
-import { dialogueContent, dialogueHero } from '@/features/climate-dialogue'
-import { muntijatContent, muntijatPhotos } from '@/features/muntijat'
+import { ecoMediaContent, ecoMediaPhotos } from '@/features/eco-media'
+import { lcoyContent, lcoyPhotos } from '@/features/lcoy'
 import { images, socialImage } from '@/shared/assets'
 import { useCopy, type Localized } from '@/shared/i18n'
 import { usePageMeta } from '@/shared/seo'
 import { Container, ResponsiveImage, Text } from '@/shared/ui'
 
 import { PageHero } from './components/page-hero'
-import { PhotoSlot } from './components/photo-slot'
-import { ProjectCard } from './components/project-card'
+import { ProjectCard, projectCardMedia } from './components/project-card'
 
 const content = {
   ar: {
@@ -27,8 +26,8 @@ const content = {
 export function ActivitiesPage() {
   const t = useCopy(content)
   const adaptlab = useCopy(projectContent)
-  const muntijat = useCopy(muntijatContent)
-  const dialogue = useCopy(dialogueContent)
+  const lcoy = useCopy(lcoyContent)
+  const ecoMedia = useCopy(ecoMediaContent)
   usePageMeta({
     title: t.title,
     description: t.description,
@@ -44,7 +43,7 @@ export function ActivitiesPage() {
         </Text>
       </PageHero>
 
-      <Container className="grid gap-8 py-16 lg:gap-12 lg:py-24">
+      <Container className="grid gap-6 py-16 lg:grid-cols-3 lg:py-20">
         <ProjectCard
           path="/activities/adaptlab-youth"
           name={adaptlab.name}
@@ -54,50 +53,38 @@ export function ActivitiesPage() {
             <ResponsiveImage
               picture={projectPhotos.hero}
               alt=""
-              sizes="(min-width: 768px) 55vw, 100vw"
-              pictureClassName="block aspect-[3/2] overflow-hidden md:aspect-auto md:h-full"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 40vw, 100vw"
+              pictureClassName={`block overflow-hidden ${projectCardMedia}`}
               className="transition-transform duration-(--duration-slow) ease-(--ease-standard) motion-safe:group-hover:scale-105"
             />
           }
-        >
-          <h3 className="text-body font-bold">{adaptlab.why.title}</h3>
-          <p className="text-deep-muted-foreground">{adaptlab.why.conclusion}</p>
-        </ProjectCard>
+        />
         <ProjectCard
-          path="/activities/muntijat"
-          name={muntijat.name}
-          tagline={muntijat.tagline}
+          path="/activities/lcoy"
+          name={lcoy.name}
+          tagline={lcoy.tagline}
           media={
-            <PhotoSlot
-              tone="earth"
-              picture={muntijatPhotos.hero}
+            <ResponsiveImage
+              picture={lcoyPhotos.hero}
               alt=""
-              placeholder={muntijat.placeholders.photos.hero}
-              sizes="(min-width: 768px) 55vw, 100vw"
-              className="aspect-[3/2] md:aspect-auto md:h-full"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 40vw, 100vw"
+              pictureClassName={`block overflow-hidden ${projectCardMedia}`}
             />
           }
-        >
-          <h3 className="text-body font-bold">{muntijat.about.title}</h3>
-          <p className="text-deep-muted-foreground">{muntijat.about.body}</p>
-        </ProjectCard>
+        />
         <ProjectCard
-          path="/activities/climate-dialogue"
-          name={dialogue.name}
-          tagline={dialogue.tagline}
+          path="/activities/eco-media"
+          name={ecoMedia.name}
+          tagline={ecoMedia.tagline}
           media={
-            <PhotoSlot
-              picture={dialogueHero}
+            <ResponsiveImage
+              picture={ecoMediaPhotos.hero}
               alt=""
-              placeholder={dialogue.placeholders.hero}
-              sizes="(min-width: 768px) 55vw, 100vw"
-              className="aspect-[3/2] md:aspect-auto md:h-full"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 40vw, 100vw"
+              pictureClassName={`block overflow-hidden ${projectCardMedia}`}
             />
           }
-        >
-          <h3 className="text-body font-bold">{dialogue.about.title}</h3>
-          <p className="text-deep-muted-foreground">{dialogue.about.body}</p>
-        </ProjectCard>
+        />
       </Container>
     </>
   )

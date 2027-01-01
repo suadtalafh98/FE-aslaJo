@@ -73,7 +73,7 @@ const layout: (TileSource & {
   },
   {
     key: 'amman-lcoy-2025',
-    picture: images.lcoyAmman,
+    picture: images.lcoyCover,
     copy: {
       ar: {
         name: 'عمّان: مؤتمر الشباب المحلي للتغير المناخي LCOY 2025',

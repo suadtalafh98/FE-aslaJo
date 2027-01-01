@@ -6,11 +6,8 @@
  */
 export const newsSlugs = [
   'adaptlab-closing-ceremony',
-  'policy-brief-published',
-  'aqaba-dialogue-sessions',
-  'central-jordan-valley-interviews',
-  'northern-jordan-valley-discussions',
-  'youth-climate-training',
+  'lcoy-2025-closing',
+  'compost-training',
 ] as const
 
 export type NewsSlug = (typeof newsSlugs)[number]

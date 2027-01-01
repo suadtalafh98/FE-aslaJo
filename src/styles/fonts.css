@@ -1,0 +1,27 @@
+/*
+ * Symbio AR+LT: one family for Arabic and Latin. Only the weights the type scale uses are
+ * declared; there is no semi-bold, so 600 renders with the Bold file.
+ */
+@font-face {
+  font-family: 'Symbio AR+LT';
+  src: url('./fonts/SymbioAR+LT-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Symbio AR+LT';
+  src: url('./fonts/SymbioAR+LT-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Symbio AR+LT';
+  src: url('./fonts/SymbioAR+LT-Bold.otf') format('opentype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 
 import {
@@ -118,13 +118,25 @@ function Article({ article }: { article: NewsArticle }) {
                 {paragraph}
               </p>
             ))}
-            {article.link && (
-              <Button asChild size="lg" className="mt-2">
-                <Link to={to(article.link.path)}>
-                  {article.link.label[locale]}
-                  {forward}
-                </Link>
-              </Button>
+            {(article.externalLinks || article.link) && (
+              <div className="mt-2 flex flex-wrap gap-3">
+                {article.externalLinks?.map(({ url, label }, index) => (
+                  <Button key={url} asChild size="lg" variant={index === 0 ? undefined : 'outline'}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {label[locale]}
+                      <ExternalLink aria-hidden />
+                    </a>
+                  </Button>
+                ))}
+                {article.link && (
+                  <Button asChild size="lg" variant={article.externalLinks ? 'outline' : undefined}>
+                    <Link to={to(article.link.path)}>
+                      {article.link.label[locale]}
+                      {forward}
+                    </Link>
+                  </Button>
+                )}
+              </div>
             )}
           </div>
 
